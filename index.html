@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>台中捷運控制工程師 考古題練習</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1 onclick="Router.go('home')">捷運考古題練習</h1>
+</header>
+
+<main id="app"></main>
+
+<!-- ===== 範本：各畫面 ===== -->
+
+<template id="view-home">
+  <div class="view view-home">
+    <section class="category-grid">
+      <button class="category-card" data-action="goPracticeSetup" data-category="chinese">
+        <span class="category-name">國文</span>
+        <span class="category-stat" data-stat="chinese"></span>
+      </button>
+      <button class="category-card" data-action="goPracticeSetup" data-category="logic">
+        <span class="category-name">數理邏輯</span>
+        <span class="category-stat" data-stat="logic"></span>
+      </button>
+      <button class="category-card" data-action="goPracticeSetup" data-category="transport">
+        <span class="category-name">運輸規劃管理與實務</span>
+        <span class="category-stat" data-stat="transport"></span>
+      </button>
+    </section>
+
+    <section class="menu-list">
+      <button class="menu-item" data-action="goExamSetup">⏱ 限時模擬考</button>
+      <button class="menu-item" data-action="goWrongBook">📕 錯題本</button>
+      <button class="menu-item" data-action="goStats">📊 學習統計</button>
+    </section>
+  </div>
+</template>
+
+<template id="view-practice-setup">
+  <div class="view view-setup">
+    <h2 class="view-title"></h2>
+    <label class="field">
+      範圍
+      <select data-field="scope">
+        <option value="all">全部題目</option>
+        <option value="wrongOnly">只練錯過的題目</option>
+      </select>
+    </label>
+    <label class="field">
+      題數（隨機抽題）
+      <input type="number" data-field="count" min="5" value="10">
+    </label>
+    <p class="practice-info"></p>
+    <button class="btn-primary" data-action="startPractice">開始練習</button>
+    <button class="btn-secondary" data-action="goHome">返回首頁</button>
+  </div>
+</template>
+
+<template id="view-quiz">
+  <div class="view view-quiz">
+    <div class="quiz-top">
+      <span class="quiz-progress"></span>
+      <span class="quiz-timer" hidden></span>
+    </div>
+    <div class="quiz-question"></div>
+    <div class="quiz-options"></div>
+    <div class="quiz-feedback" hidden></div>
+    <div class="quiz-actions">
+      <button class="btn-secondary" data-action="quitQuiz">結束</button>
+      <button class="btn-primary" data-action="nextQuestion" hidden>下一題</button>
+    </div>
+  </div>
+</template>
+
+<template id="view-exam-setup">
+  <div class="view view-setup">
+    <h2 class="view-title">限時模擬考</h2>
+    <label class="field">
+      考試模式
+      <select data-field="examMode">
+        <option value="chinese">國文（25分鐘・25題）</option>
+        <option value="logic_transport">數理邏輯＋運輸規劃管理與實務（50分鐘・各20題）</option>
+      </select>
+    </label>
+
+    <p class="exam-info"></p>
+    <button class="btn-primary" data-action="startExam">開始考試</button>
+    <button class="btn-secondary" data-action="goHome">返回首頁</button>
+  </div>
+</template>
+
+<template id="view-exam-result">
+  <div class="view view-result">
+    <h2 class="view-title">考試結果</h2>
+    <div class="result-score"></div>
+    <div class="result-breakdown"></div>
+    <div class="result-list"></div>
+    <button class="btn-primary" data-action="goHome">返回首頁</button>
+  </div>
+</template>
+
+<template id="view-wrong-book">
+  <div class="view view-wrongbook">
+    <h2 class="view-title">錯題本</h2>
+    <div class="wrongbook-filter">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="chinese">國文</button>
+      <button class="chip" data-filter="transport">運輸規劃</button>
+      <button class="chip" data-filter="logic">數理邏輯</button>
+    </div>
+    <div class="wrongbook-list"></div>
+    <button class="btn-secondary" data-action="goHome">返回首頁</button>
+  </div>
+</template>
+
+<template id="view-stats">
+  <div class="view view-stats">
+    <h2 class="view-title">學習統計</h2>
+    <div class="stats-cards"></div>
+    <button class="btn-danger" data-action="resetStats">重設所有紀錄</button>
+    <button class="btn-secondary" data-action="goHome">返回首頁</button>
+  </div>
+</template>
+
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

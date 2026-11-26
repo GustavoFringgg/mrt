@@ -1,0 +1,30 @@
+{
+  "category": "transport",
+  "categoryName": "運輸規劃管理與實務",
+  "questions": [
+    {
+      "id": "transport-0001",
+      "year": 2023,
+      "question": "捷運系統中，列車與列車間的最小安全間距主要透過下列何種系統控制？",
+      "options": ["列車自動控制系統（ATC）", "automatic fare collection（AFC）", "乘客資訊系統（PIS）", "電力供應系統"],
+      "answer": 0,
+      "explanation": "列車自動控制系統（ATC）負責列車間隔與行車安全控制。"
+    },
+    {
+      "id": "transport-0002",
+      "year": 2023,
+      "question": "下列何者不屬於大眾運輸系統規劃時需考量之因素？",
+      "options": ["運量需求", "路線可及性", "乘客個人投資偏好", "營運成本"],
+      "answer": 2,
+      "explanation": "乘客個人投資偏好與大眾運輸系統規劃無關。"
+    },
+    {
+      "id": "transport-0003",
+      "year": 2022,
+      "question": "號誌系統中，「聯鎖」（Interlocking）主要目的為何？",
+      "options": ["確保道岔與號誌之間邏輯一致，避免衝突路徑", "提高列車行駛速度", "降低電力消耗", "增加車站美觀"],
+      "answer": 0,
+      "explanation": "聯鎖確保號誌與道岔狀態互相制約，防止排列出衝突或不安全的行車路徑。"
+    }
+  ]
+}

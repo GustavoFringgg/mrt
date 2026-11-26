@@ -1,0 +1,38 @@
+{
+  "categories": [
+    {
+      "key": "chinese",
+      "name": "國文",
+      "file": "data/chinese.json"
+    },
+    {
+      "key": "logic",
+      "name": "數理邏輯",
+      "file": "data/logic.json"
+    },
+    {
+      "key": "transport",
+      "name": "運輸規劃管理與實務",
+      "file": "data/transport.json"
+    }
+  ],
+  "examModes": [
+    {
+      "key": "chinese",
+      "label": "國文",
+      "minutes": 25,
+      "parts": [
+        { "category": "chinese", "count": 25 }
+      ]
+    },
+    {
+      "key": "logic_transport",
+      "label": "數理邏輯＋運輸規劃管理與實務",
+      "minutes": 50,
+      "parts": [
+        { "category": "logic", "count": 20 },
+        { "category": "transport", "count": 20 }
+      ]
+    }
+  ]
+}

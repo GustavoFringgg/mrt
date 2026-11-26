@@ -1,0 +1,638 @@
+// 台中捷運控制工程師 考古題練習 - 主程式
+// 無任何建置工具，純瀏覽器端 ES2017+ 語法
+
+const App = {
+  state: {
+    config: null,
+    questionsByCategory: {}, // key -> array
+    questionsById: {},       // id -> question (附加 categoryKey)
+    currentQuiz: null,       // 進行中的練習/考試狀態
+    timerInterval: null,
+  },
+
+  async init() {
+    try {
+      const config = await fetchJSON('data/config.json');
+      this.state.config = config;
+
+      const results = await Promise.all(
+        config.categories.map(cat => fetchJSON(cat.file))
+      );
+
+      results.forEach((data, i) => {
+        const cat = config.categories[i];
+        this.state.questionsByCategory[cat.key] = data.questions;
+        data.questions.forEach(q => {
+          this.state.questionsById[q.id] = { ...q, categoryKey: cat.key };
+        });
+      });
+
+      Router.go('home');
+    } catch (err) {
+      document.getElementById('app').innerHTML =
+        '<div class="empty-hint">題庫載入失敗，請確認是透過本機伺服器開啟（而非直接雙擊 index.html）。<br>' +
+        '錯誤訊息：' + escapeHtml(String(err)) + '</div>';
+      console.error(err);
+    }
+  },
+
+  getCategory(key) {
+    return this.state.config.categories.find(c => c.key === key);
+  },
+
+  clearTimer() {
+    if (this.state.timerInterval) {
+      clearInterval(this.state.timerInterval);
+      this.state.timerInterval = null;
+    }
+  },
+};
+
+function fetchJSON(path) {
+  return fetch(path, { cache: 'no-store' }).then(res => {
+    if (!res.ok) throw new Error('無法載入 ' + path);
+    return res.json();
+  });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, '0');
+  const s = Math.floor(sec % 60).toString().padStart(2, '0');
+  return m + ':' + s;
+}
+
+// ===================== Router =====================
+
+const Router = {
+  current: null,
+
+  go(viewName, params) {
+    App.clearTimer();
+    this.current = viewName;
+    const tpl = document.getElementById('view-' + viewName);
+    const app = document.getElementById('app');
+    app.innerHTML = '';
+    app.appendChild(tpl.content.cloneNode(true));
+    Views[viewName] && Views[viewName](params || {});
+  },
+};
+
+document.getElementById('app').addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  if (Actions[action]) Actions[action](e, el);
+});
+
+// ===================== Views (render) =====================
+
+const Views = {
+  home() {
+    this.refreshHomeStats();
+  },
+
+  refreshHomeStats() {
+    App.state.config.categories.forEach(cat => {
+      const ids = App.state.questionsByCategory[cat.key].map(q => q.id);
+      const stats = Storage.getCategoryStats(cat.key, ids);
+      const el = document.querySelector(`[data-stat="${cat.key}"]`);
+      if (!el) return;
+      if (stats.attempted === 0) {
+        el.textContent = `共 ${stats.total} 題`;
+      } else {
+        const acc = Math.round((stats.correct / stats.attempted) * 100);
+        el.textContent = `已作答 ${stats.attempted}/${stats.total}・正確率 ${acc}%`;
+      }
+    });
+  },
+
+  'practice-setup'(params) {
+    const cat = App.getCategory(params.category);
+    const root = document.querySelector('.view-setup');
+    root.querySelector('.view-title').textContent = cat.name + ' - 練習模式';
+    root.dataset.category = params.category;
+
+    const scopeSel = document.querySelector('[data-field="scope"]');
+    const countInput = document.querySelector('[data-field="count"]');
+    const info = document.querySelector('.practice-info');
+
+    const available = () => scopeSel.value === 'wrongOnly'
+      ? Storage.getWrongIds(params.category).length
+      : App.state.questionsByCategory[params.category].length;
+
+    const refreshInfo = () => {
+      const n = available();
+      if (n === 0) {
+        info.textContent = '目前這個範圍沒有題目。';
+      } else {
+        const min = Math.min(5, n);
+        info.textContent = `此範圍共 ${n} 題，可練習 ${min}～${n} 題（隨機抽題）。`;
+      }
+    };
+
+    const onScopeChange = () => {
+      const n = available();
+      const min = n === 0 ? 0 : Math.min(5, n);
+      countInput.min = min;
+      countInput.max = n;
+      countInput.value = Math.min(10, n) || min;
+      refreshInfo();
+    };
+
+    scopeSel.addEventListener('change', onScopeChange);
+    countInput.addEventListener('input', refreshInfo);
+    onScopeChange();
+  },
+
+  quiz() {
+    QuizEngine.render();
+  },
+
+  'exam-setup'() {
+    const modeSel = document.querySelector('[data-field="examMode"]');
+    const info = document.querySelector('.exam-info');
+
+    const update = () => {
+      const examMode = App.state.config.examModes.find(m => m.key === modeSel.value);
+      const parts = examMode.parts.map(p => {
+        const cat = App.getCategory(p.category);
+        const available = App.state.questionsByCategory[p.category].length;
+        return `${cat.name} ${Math.min(p.count, available)} 題`;
+      }).join('，');
+      const total = examMode.parts.reduce(
+        (s, p) => s + Math.min(p.count, App.state.questionsByCategory[p.category].length), 0
+      );
+      info.textContent = `${parts}，共 ${total} 題，時間 ${examMode.minutes} 分鐘。`;
+    };
+
+    modeSel.addEventListener('change', update);
+    update();
+  },
+
+  'exam-result'(params) {
+    ResultView.render(params.result);
+  },
+
+  'wrong-book'() {
+    WrongBook.render('all');
+  },
+
+  stats() {
+    StatsView.render();
+  },
+};
+
+// ===================== Actions (事件) =====================
+
+const Actions = {
+  goHome() { Router.go('home'); },
+
+  goPracticeSetup(e, el) {
+    Router.go('practice-setup', { category: el.dataset.category });
+  },
+
+  goExamSetup() { Router.go('exam-setup'); },
+  goWrongBook() { Router.go('wrong-book'); },
+  goStats() { Router.go('stats'); },
+
+  startPractice() {
+    const setupEl = document.querySelector('.view-setup');
+    const categoryKey = setupEl.dataset.category;
+    const scope = document.querySelector('[data-field="scope"]').value;
+    const countInput = document.querySelector('[data-field="count"]');
+
+    let pool = App.state.questionsByCategory[categoryKey].slice();
+    if (scope === 'wrongOnly') {
+      const wrongIds = new Set(Storage.getWrongIds(categoryKey));
+      pool = pool.filter(q => wrongIds.has(q.id));
+    }
+    if (pool.length === 0) {
+      alert('目前這個範圍沒有題目可以練習。');
+      return;
+    }
+
+    const min = Math.min(5, pool.length);
+    const requested = Number(countInput.value) || min;
+    const count = Math.max(min, Math.min(requested, pool.length));
+
+    QuizEngine.start({
+      mode: 'practice',
+      categoryKey,
+      questions: shuffle(pool).slice(0, count),
+    });
+    Router.go('quiz');
+  },
+
+  startExam() {
+    const mode = document.querySelector('[data-field="examMode"]').value;
+    const examMode = App.state.config.examModes.find(m => m.key === mode);
+
+    let questions = [];
+    let sections = examMode.parts.length > 1 ? [] : null;
+    let offset = 0;
+    examMode.parts.forEach(part => {
+      const available = App.state.questionsByCategory[part.category].length;
+      const count = Math.min(part.count, available);
+      const slice = shuffle(App.state.questionsByCategory[part.category]).slice(0, count);
+      questions = questions.concat(slice);
+      if (sections) {
+        sections.push({ start: offset, end: offset + slice.length - 1, label: App.getCategory(part.category).name });
+      }
+      offset += slice.length;
+    });
+
+    QuizEngine.start({
+      mode: 'exam',
+      categoryKey: mode,
+      questions,
+      timeLeft: examMode.minutes * 60,
+      sections,
+    });
+    Router.go('quiz');
+  },
+
+  selectOption(e, el) {
+    QuizEngine.selectOption(Number(el.dataset.index));
+  },
+
+  nextQuestion() {
+    QuizEngine.next();
+  },
+
+  quitQuiz() {
+    if (confirm('確定要結束作答嗎？目前進度不會儲存為考試成績。')) {
+      App.clearTimer();
+      Router.go('home');
+    }
+  },
+
+  wrongbookFilter(e, el) {
+    document.querySelectorAll('.wrongbook-filter .chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    WrongBook.render(el.dataset.filter);
+  },
+
+  reviewWrong() {
+    WrongBook.startReview();
+  },
+
+  resetStats() {
+    if (confirm('將清除所有作答紀錄、錯題本與模擬考成績，確定要重設嗎？')) {
+      Storage.resetAll();
+      StatsView.render();
+    }
+  },
+};
+
+// ===================== Quiz Engine (練習 / 考試共用) =====================
+
+const QuizEngine = {
+  start({ mode, categoryKey, questions, timeLeft, sections }) {
+    App.state.currentQuiz = {
+      mode,
+      categoryKey,
+      questions,
+      index: 0,
+      selected: new Array(questions.length).fill(null),
+      answered: new Array(questions.length).fill(false),
+      timeLeft: timeLeft || null,
+      sections: sections || null,
+    };
+  },
+
+  progressLabel(quiz) {
+    let text = `第 ${quiz.index + 1} / 共 ${quiz.questions.length} 題`;
+    if (quiz.sections) {
+      const sec = quiz.sections.find(s => quiz.index >= s.start && quiz.index <= s.end);
+      if (sec) text += `・${sec.label}`;
+    }
+    return text;
+  },
+
+  render() {
+    const quiz = App.state.currentQuiz;
+    const q = quiz.questions[quiz.index];
+    const root = document.querySelector('.view-quiz');
+
+    root.querySelector('.quiz-progress').textContent = this.progressLabel(quiz);
+
+    const timerEl = root.querySelector('.quiz-timer');
+    if (quiz.mode === 'exam' && quiz.timeLeft !== null) {
+      timerEl.hidden = false;
+      this.updateTimerDisplay();
+      App.clearTimer();
+      App.state.timerInterval = setInterval(() => this.tick(), 1000);
+    } else {
+      timerEl.hidden = true;
+    }
+
+    root.querySelector('.quiz-question').textContent = q.question;
+
+    const optionsEl = root.querySelector('.quiz-options');
+    optionsEl.innerHTML = '';
+    const labels = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.dataset.action = 'selectOption';
+      btn.dataset.index = i;
+      btn.innerHTML = `<span class="opt-label">${labels[i]}</span><span>${escapeHtml(opt)}</span>`;
+      optionsEl.appendChild(btn);
+    });
+
+    const feedbackEl = root.querySelector('.quiz-feedback');
+    feedbackEl.hidden = true;
+    feedbackEl.textContent = '';
+
+    const nextBtn = root.querySelector('[data-action="nextQuestion"]');
+    nextBtn.hidden = true;
+    nextBtn.textContent = quiz.index === quiz.questions.length - 1
+      ? (quiz.mode === 'exam' ? '交卷' : '完成')
+      : '下一題';
+
+    if (quiz.answered[quiz.index]) {
+      this.showAnsweredState();
+    }
+  },
+
+  selectOption(index) {
+    const quiz = App.state.currentQuiz;
+    const q = quiz.questions[quiz.index];
+
+    if (quiz.mode === 'practice' && quiz.answered[quiz.index]) return;
+
+    quiz.selected[quiz.index] = index;
+
+    if (quiz.mode === 'practice') {
+      quiz.answered[quiz.index] = true;
+      const isCorrect = index === q.answer;
+      Storage.recordAnswer(q.id, isCorrect);
+      this.showAnsweredState();
+    } else {
+      // 考試模式：可改選，不立刻顯示對錯
+      document.querySelectorAll('.quiz-option').forEach((el, i) => {
+        el.classList.toggle('selected', i === index);
+      });
+      document.querySelector('[data-action="nextQuestion"]').hidden = false;
+    }
+  },
+
+  showAnsweredState() {
+    const quiz = App.state.currentQuiz;
+    const q = quiz.questions[quiz.index];
+    const selected = quiz.selected[quiz.index];
+    const root = document.querySelector('.view-quiz');
+
+    root.querySelectorAll('.quiz-option').forEach((el, i) => {
+      el.disabled = true;
+      if (i === q.answer) el.classList.add('correct');
+      else if (i === selected) el.classList.add('incorrect');
+    });
+
+    const feedbackEl = root.querySelector('.quiz-feedback');
+    feedbackEl.hidden = false;
+    const isCorrect = selected === q.answer;
+    feedbackEl.innerHTML =
+      `<strong style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">${isCorrect ? '✓ 答對了' : '✗ 答錯了'}</strong>` +
+      (q.explanation ? `<br>${escapeHtml(q.explanation)}` : '');
+
+    root.querySelector('[data-action="nextQuestion"]').hidden = false;
+  },
+
+  tick() {
+    const quiz = App.state.currentQuiz;
+    quiz.timeLeft -= 1;
+    this.updateTimerDisplay();
+    if (quiz.timeLeft <= 0) {
+      App.clearTimer();
+      this.finish(true);
+    }
+  },
+
+  updateTimerDisplay() {
+    const quiz = App.state.currentQuiz;
+    const el = document.querySelector('.quiz-timer');
+    if (!el) return;
+    el.textContent = formatTime(Math.max(0, quiz.timeLeft));
+    el.classList.toggle('warning', quiz.timeLeft <= 60);
+  },
+
+  next() {
+    const quiz = App.state.currentQuiz;
+    if (quiz.mode === 'exam' && quiz.selected[quiz.index] === null) {
+      if (!confirm('這一題尚未作答，確定要跳過嗎？')) return;
+    }
+    if (quiz.index < quiz.questions.length - 1) {
+      quiz.index += 1;
+      this.render();
+    } else {
+      this.finish(false);
+    }
+  },
+
+  finish(timeUp) {
+    App.clearTimer();
+    const quiz = App.state.currentQuiz;
+    const isExam = quiz.mode === 'exam';
+
+    let correct = 0;
+    const breakdown = {};
+    const list = quiz.questions.map((q, i) => {
+      const sel = quiz.selected[i];
+      const isCorrect = sel === q.answer;
+      if (isCorrect) correct += 1;
+      if (isExam) Storage.recordAnswer(q.id, isCorrect);
+
+      const catKey = (App.state.questionsById[q.id] && App.state.questionsById[q.id].categoryKey) || quiz.categoryKey;
+      breakdown[catKey] = breakdown[catKey] || { correct: 0, total: 0 };
+      breakdown[catKey].total += 1;
+      if (isCorrect) breakdown[catKey].correct += 1;
+
+      return { question: q, selected: sel, isCorrect };
+    });
+
+    const result = {
+      id: (isExam ? 'exam-' : 'practice-') + Date.now(),
+      categoryKey: quiz.categoryKey,
+      total: quiz.questions.length,
+      correct,
+      breakdown,
+      list,
+      timeUp,
+      finishedAt: Date.now(),
+    };
+
+    if (isExam) {
+      Storage.addExamResult({
+        id: result.id,
+        category: quiz.categoryKey,
+        score: Math.round((correct / quiz.questions.length) * 100),
+        total: result.total,
+        correct,
+        finishedAt: result.finishedAt,
+      });
+    }
+
+    Router.go('exam-result', { result });
+  },
+};
+
+// ===================== Result View =====================
+
+const ResultView = {
+  render(result) {
+    const root = document.querySelector('.view-result');
+    root.querySelector('.view-title').textContent =
+      result.id.startsWith('exam') ? '模擬考結果' : '練習結果';
+
+    const pct = Math.round((result.correct / result.total) * 100);
+    root.querySelector('.result-score').textContent = `${result.correct} / ${result.total}（${pct}%）`;
+
+    const breakdownEl = root.querySelector('.result-breakdown');
+    breakdownEl.innerHTML = '';
+    Object.entries(result.breakdown).forEach(([key, v]) => {
+      const cat = App.getCategory(key) || { name: '混合' };
+      const div = document.createElement('div');
+      div.className = 'b-item';
+      div.innerHTML = `<b>${v.correct}/${v.total}</b>${escapeHtml(cat.name)}`;
+      breakdownEl.appendChild(div);
+    });
+
+    const labels = ['A', 'B', 'C', 'D'];
+    const renderItem = (item, isCorrect) => {
+      const selText = item.selected === null
+        ? '未作答'
+        : `${labels[item.selected]}. ${escapeHtml(item.question.options[item.selected])}`;
+      const correctText = `${labels[item.question.answer]}. ${escapeHtml(item.question.options[item.question.answer])}`;
+      return `
+        <div class="review-item ${isCorrect ? 'right' : 'wrong'}">
+          <div class="review-q">${escapeHtml(item.question.question)}</div>
+          <div class="review-meta">你的答案：${selText}</div>
+          ${!isCorrect ? `<div class="review-meta">正確答案：${correctText}</div>` : ''}
+          ${item.question.explanation ? `<div class="review-explain">${escapeHtml(item.question.explanation)}</div>` : ''}
+        </div>`;
+    };
+
+    const wrongItems = result.list.filter(i => !i.isCorrect);
+    const correctItems = result.list.filter(i => i.isCorrect);
+
+    let html = '';
+    if (wrongItems.length) {
+      html += `<h3 class="review-heading wrong-heading">✗ 答錯的題目（${wrongItems.length}）</h3>`;
+      html += wrongItems.map(i => renderItem(i, false)).join('');
+    }
+    if (correctItems.length) {
+      html += `<h3 class="review-heading right-heading">✓ 答對的題目（${correctItems.length}）</h3>`;
+      html += correctItems.map(i => renderItem(i, true)).join('');
+    }
+    root.querySelector('.result-list').innerHTML = html;
+  },
+};
+
+// ===================== Wrong Book =====================
+
+const WrongBook = {
+  currentFilter: 'all',
+
+  render(filter) {
+    this.currentFilter = filter;
+    const key = filter === 'all' ? null : filter;
+    const ids = Storage.getWrongIds(key);
+    const listEl = document.querySelector('.wrongbook-list');
+    listEl.innerHTML = '';
+
+    if (ids.length === 0) {
+      listEl.innerHTML = '<div class="empty-hint">目前沒有錯題，繼續保持！</div>';
+      return;
+    }
+
+    ids.forEach(id => {
+      const q = App.state.questionsById[id];
+      if (!q) return;
+      const cat = App.getCategory(q.categoryKey);
+      const div = document.createElement('div');
+      div.className = 'wrongbook-item';
+      const labels = ['A', 'B', 'C', 'D'];
+      div.innerHTML = `
+        <div class="wb-q">${escapeHtml(q.question)}</div>
+        <div class="wb-meta"><span>${escapeHtml(cat.name)}</span><span>正解：${labels[q.answer]}</span></div>
+        <div class="quiz-feedback wb-detail">${q.explanation ? escapeHtml(q.explanation) : '（無解析）'}</div>
+      `;
+      listEl.appendChild(div);
+    });
+
+    const filterBar = document.querySelector('.wrongbook-filter');
+    if (!filterBar.querySelector('.btn-review')) {
+      const btn = document.createElement('button');
+      btn.className = 'btn-primary btn-review';
+      btn.dataset.action = 'reviewWrong';
+      btn.textContent = '開始複習這些錯題';
+      btn.style.marginLeft = 'auto';
+      filterBar.after(btn);
+    }
+  },
+
+  startReview() {
+    const key = this.currentFilter === 'all' ? null : this.currentFilter;
+    const ids = Storage.getWrongIds(key);
+    if (ids.length === 0) return;
+    const questions = shuffle(ids.map(id => App.state.questionsById[id]));
+    QuizEngine.start({ mode: 'practice', categoryKey: key || 'mixed', questions });
+    Router.go('quiz');
+  },
+};
+
+// ===================== Stats View =====================
+
+const StatsView = {
+  render() {
+    const container = document.querySelector('.stats-cards');
+    container.innerHTML = '';
+
+    App.state.config.categories.forEach(cat => {
+      const ids = App.state.questionsByCategory[cat.key].map(q => q.id);
+      const s = Storage.getCategoryStats(cat.key, ids);
+      const acc = s.attempted ? Math.round((s.correct / s.attempted) * 100) : 0;
+      const card = document.createElement('div');
+      card.className = 'stat-card';
+      card.innerHTML = `
+        <h3>${escapeHtml(cat.name)}</h3>
+        <div class="stat-bar"><span style="width:${acc}%"></span></div>
+        <div class="stat-row"><span>正確率 ${acc}%</span><span>已作答 ${s.attempted}/${s.total}</span></div>
+      `;
+      container.appendChild(card);
+    });
+
+    const history = Storage.getExamHistory();
+    if (history.length) {
+      const card = document.createElement('div');
+      card.className = 'stat-card';
+      const rows = history.slice(0, 10).map(h => {
+        const cat = h.category === 'mixed' ? { name: '混合' } : (App.getCategory(h.category) || { name: h.category });
+        const date = new Date(h.finishedAt).toLocaleString('zh-TW', { hour12: false });
+        return `<div class="stat-row"><span>${escapeHtml(cat.name)} ${h.correct}/${h.total}（${h.score}%）</span><span>${date}</span></div>`;
+      }).join('');
+      card.innerHTML = `<h3>近期模擬考紀錄</h3>${rows}`;
+      container.appendChild(card);
+    }
+  },
+};
+
+// ===================== Start =====================
+
+App.init();
