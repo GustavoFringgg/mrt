@@ -1,0 +1,566 @@
+{
+  "category": "english",
+  "categoryName": "英文",
+  "questions": [
+    {
+      "id": "english-0001",
+      "year": 2026,
+      "question": "The project manager has such a ______ schedule that he can barely find time for a lunch break.",
+      "options": ["hasty", "routine", "diligent", "tight"],
+      "answer": 3,
+      "explanation": "tight schedule 意指「緊湊、滿檔的行程」，符合「幾乎找不到時間吃午餐」的語境；hasty（匆忙的）、routine（例行的）、diligent（勤勉的）皆不合句意。"
+    },
+    {
+      "id": "english-0002",
+      "year": 2026,
+      "question": "Before becoming a professional novelist, he was just an ______ writer who wrote stories as a hobby.",
+      "options": ["official", "instant", "amateur", "elementary"],
+      "answer": 2,
+      "explanation": "amateur writer 指「業餘作家」，與「成為職業小說家之前」、「把寫作當興趣」的語境相符。"
+    },
+    {
+      "id": "english-0003",
+      "year": 2026,
+      "question": "There is a ______ for a senior accountant in our company, and many people have applied for it.",
+      "options": ["vacancy", "career", "expectation", "inspiration"],
+      "answer": 0,
+      "explanation": "vacancy 意指「職缺」，句意為「公司有一個資深會計的職缺，很多人應徵」。"
+    },
+    {
+      "id": "english-0004",
+      "year": 2026,
+      "question": "Some animals have skin that is very ______ to sunlight, so they stay in the shade during the day.",
+      "options": ["attractive", "effective", "sensitive", "positive"],
+      "answer": 2,
+      "explanation": "sensitive to sunlight 意指「對陽光敏感」，所以這些動物白天會待在陰涼處。"
+    },
+    {
+      "id": "english-0005",
+      "year": 2026,
+      "question": "After years of working in the same office, I can ______ my colleagues just by the sound of their footsteps.",
+      "options": ["reveal", "identify", "allow", "disturb"],
+      "answer": 1,
+      "explanation": "identify 意指「辨識、認出」，句意為僅憑腳步聲就能認出同事。"
+    },
+    {
+      "id": "english-0006",
+      "year": 2026,
+      "question": "Due to the lack of rain for months, the country is now facing a serious water ______.",
+      "options": ["level", "sink", "energy", "crisis"],
+      "answer": 3,
+      "explanation": "water crisis 意指「水資源危機」，符合長期缺雨導致嚴重缺水的語境。"
+    },
+    {
+      "id": "english-0007",
+      "year": 2026,
+      "question": "We had to ______ our hiking trip because many trails were closed after the heavy rain.",
+      "options": ["cancel", "maintain", "record", "propose"],
+      "answer": 0,
+      "explanation": "cancel 意指「取消」，因大雨導致多條步道封閉，只好取消健行行程。"
+    },
+    {
+      "id": "english-0008",
+      "year": 2026,
+      "question": "After graduating from medical school, she began her ______ as a surgeon in a city hospital.",
+      "options": ["vacation", "motto", "career", "homework"],
+      "answer": 2,
+      "explanation": "career 意指「職業生涯」，句意為醫學院畢業後，開始她在城市醫院擔任外科醫師的職業生涯。"
+    },
+    {
+      "id": "english-0009",
+      "year": 2026,
+      "question": "The heavy traffic on the highway ______ our arrival at the airport by two hours.",
+      "options": ["hurried", "supported", "recovered", "delayed"],
+      "answer": 3,
+      "explanation": "delayed 意指「延誤」，句意為公路塞車使抵達機場的時間延後了兩小時。"
+    },
+    {
+      "id": "english-0010",
+      "year": 2026,
+      "question": "The witness gave a ______ account of the accident, which helped the police find the truth.",
+      "options": ["believable", "minor", "excited", "unlikely"],
+      "answer": 0,
+      "explanation": "believable account 意指「可信的說法」，目擊者提供可信的敘述，協助警方找到真相，故不可能是 unlikely（不太可能的）。"
+    },
+    {
+      "id": "english-0011",
+      "year": 2026,
+      "question": "The historic building, ______ as a cultural landmark, attracts many visitors every year.",
+      "options": ["regarding", "regarded", "regards", "was regarding"],
+      "answer": 1,
+      "explanation": "此處為分詞構句，building 與 regard（視為）是被動關係（building 被視為文化地標），故用過去分詞 regarded 修飾 building。"
+    },
+    {
+      "id": "english-0012",
+      "year": 2026,
+      "question": "______ wasting time on social media, students should focus more on their studies.",
+      "options": ["Instead of", "Besides", "During", "Towards"],
+      "answer": 0,
+      "explanation": "Instead of + V-ing 意指「與其…（不如）」，句意為與其把時間浪費在社群媒體上，學生應該更專注於學業。"
+    },
+    {
+      "id": "english-0013",
+      "year": 2026,
+      "question": "Laughter is often seen ______ a way to relieve stress and improve health.",
+      "options": ["as", "if so", "by then", "in that"],
+      "answer": 0,
+      "explanation": "be seen as 為固定搭配，意指「被視為」，句意為笑聲常被視為紓解壓力、增進健康的一種方式。"
+    },
+    {
+      "id": "english-0014",
+      "year": 2026,
+      "question": "He developed a new teaching method ______ the feedback from his students.",
+      "options": ["composed of", "resulting in", "based on", "leading to"],
+      "answer": 2,
+      "explanation": "based on 意指「根據」，句意為他根據學生的回饋，發展出一套新的教學方法。"
+    },
+    {
+      "id": "english-0015",
+      "year": 2026,
+      "question": "Using computers for a long time could have a negative impact ______ your eyesight.",
+      "options": ["near", "on", "from", "at"],
+      "answer": 1,
+      "explanation": "have an impact on 為固定搭配，意指「對…有影響」，句意為長時間使用電腦可能對視力有負面影響。"
+    },
+    {
+      "id": "english-0016",
+      "year": 2026,
+      "question": "His new movie was ______ in theaters across the country yesterday.",
+      "options": ["reduced", "rebelled", "relaxed", "released"],
+      "answer": 3,
+      "explanation": "be released 意指電影「上映」，句意為他的新電影昨天在全國戲院上映。"
+    },
+    {
+      "id": "english-0017",
+      "year": 2026,
+      "question": "______ that the plan would work, they decided to invest all their money in the new project.",
+      "options": ["Been believed", "Believing", "Believed", "Being believing"],
+      "answer": 1,
+      "explanation": "此為分詞構句，主詞 they 與 believe 為主動關係（他們相信），故用現在分詞 Believing 開頭。"
+    },
+    {
+      "id": "english-0018",
+      "year": 2026,
+      "question": "Steve Jobs is the entrepreneur ______ co-founded Apple and changed the tech industry.",
+      "options": ["which", "whom", "who", "whose"],
+      "answer": 2,
+      "explanation": "先行詞 entrepreneur 為「人」，且在子句中擔任主詞（他共同創辦了蘋果），關係代名詞應用 who。"
+    },
+    {
+      "id": "english-0019",
+      "year": 2026,
+      "question": "Amy was sure that she had a cold after ______ her body temperature.",
+      "options": ["measured", "measure", "to measure", "measuring"],
+      "answer": 3,
+      "explanation": "介系詞 after 後面需接動名詞，故用 measuring（量體溫之後）。"
+    },
+    {
+      "id": "english-0020",
+      "year": 2026,
+      "question": "One of the most important factors for success ______ hard work.",
+      "options": ["is", "are", "has", "have"],
+      "answer": 0,
+      "explanation": "「one of + 複數名詞」句型中，真正的主詞是 one（單數），動詞須用單數形式 is。"
+    },
+    {
+      "id": "english-0021",
+      "year": 2026,
+      "question": "It is quite easy to spot whales, ______ many of them swim past Taiwan's coast every year.",
+      "options": ["so", "for", "nor", "yet"],
+      "answer": 1,
+      "explanation": "此處 for 作連接詞，意指「因為」，用來補充說明前一句的原因：因為每年有許多鯨魚游經台灣海岸，所以很容易發現牠們。"
+    },
+    {
+      "id": "english-0022",
+      "year": 2026,
+      "question": "Today, whale watching ______ a very popular activity in Taiwan.",
+      "options": ["became", "become", "has become", "will become"],
+      "answer": 2,
+      "explanation": "現在完成式 has become 表示「從過去持續到現在」逐漸成為熱門活動，呼應句首 Today（如今）所強調的現狀。"
+    },
+    {
+      "id": "english-0023",
+      "year": 2026,
+      "question": "The best time for this activity is from June to August ______ the sea surface is calm.",
+      "options": ["why", "when", "how", "which"],
+      "answer": 1,
+      "explanation": "when 在此引導時間子句，意指「這段期間」，說明六月到八月這段時間海面平靜。"
+    },
+    {
+      "id": "english-0024",
+      "year": 2026,
+      "question": "Whale watching trips usually last ______ two to three hours.",
+      "options": ["around", "against", "off", "over"],
+      "answer": 0,
+      "explanation": "around 意指「大約」，句意為賞鯨行程通常持續大約二到三小時。"
+    },
+    {
+      "id": "english-0025",
+      "year": 2026,
+      "question": "When a whale ______ the boat, people on board usually get very excited.",
+      "options": ["accepts", "admits", "affects", "approaches"],
+      "answer": 3,
+      "explanation": "approach 意指「接近」，句意為當鯨魚接近船隻時，船上的人通常會非常興奮。"
+    },
+    {
+      "id": "english-0026",
+      "year": 2026,
+      "question": "Please ______ that our garage is now open on Sundays between 8:00 am and 5:00 pm.",
+      "options": ["quote", "confine", "note", "manage"],
+      "answer": 2,
+      "explanation": "note that... 為常用片語，意指「請注意、留意」；quote（引用）、confine（侷限）、manage（設法）皆不符合「告知營業時間」的語境。"
+    },
+    {
+      "id": "english-0027",
+      "year": 2026,
+      "question": "We would like to take this ______ to inform you about our subscription fees.",
+      "options": ["liberty", "opportunity", "advantage", "pitch"],
+      "answer": 1,
+      "explanation": "take this opportunity to V 為固定片語，意指「藉此機會做…」，常用於正式信件開頭。"
+    },
+    {
+      "id": "english-0028",
+      "year": 2026,
+      "question": "Can we ______ this conversation for just five minutes? First I need to finish what I'm working on.",
+      "options": ["postscript", "postpone", "prospect", "produce"],
+      "answer": 1,
+      "explanation": "postpone 意指「延後」，句意為想先把手邊的事做完，請求把對話延後五分鐘。"
+    },
+    {
+      "id": "english-0029",
+      "year": 2026,
+      "question": "Our new coffeemaker is ______. We set it at night, and it turns on by itself in the morning.",
+      "options": ["imaginative", "immediate", "commercial", "automatic"],
+      "answer": 3,
+      "explanation": "automatic 意指「自動的」，句意為咖啡機設定好之後會自己在早上啟動。"
+    },
+    {
+      "id": "english-0030",
+      "year": 2026,
+      "question": "My grandmother had the ______ to be a great teacher, but she couldn't afford to go to college.",
+      "options": ["possession", "potential", "reminder", "resignation"],
+      "answer": 1,
+      "explanation": "the potential to be... 為固定搭配，意指「成為…的潛力」。"
+    },
+    {
+      "id": "english-0031",
+      "year": 2026,
+      "question": "Some animals can take care of themselves as soon as they are born, but human babies are ______ upon their parents for years.",
+      "options": ["vacant", "dependent", "horrible", "urgent"],
+      "answer": 1,
+      "explanation": "be dependent upon 意指「依賴於…」，句意為人類嬰兒要依賴父母好幾年。"
+    },
+    {
+      "id": "english-0032",
+      "year": 2026,
+      "question": "Sharon asked her mother if her blue dress was ______ for a funeral, or if she had to wear black.",
+      "options": ["suitable", "profitable", "honorable", "drinkable"],
+      "answer": 0,
+      "explanation": "suitable for 意指「適合於…」，句意為詢問藍色洋裝是否適合參加喪禮。"
+    },
+    {
+      "id": "english-0033",
+      "year": 2026,
+      "question": "Athletes need to have a positive ______. Even if they have lost the previous game, they need to come into the next one ready to win.",
+      "options": ["altitude", "aptitude", "attitude", "substitute"],
+      "answer": 2,
+      "explanation": "attitude 意指「態度」，與形似字 altitude（海拔）、aptitude（性向）容易混淆，需依句意判斷。"
+    },
+    {
+      "id": "english-0034",
+      "year": 2026,
+      "question": "In some countries, a law ______ all cellphone use while you are driving. The fine for breaking the law is very high.",
+      "options": ["collects", "relates", "prevents", "bans"],
+      "answer": 3,
+      "explanation": "ban 意指「禁止」，句意為某些國家立法禁止開車時使用手機。"
+    },
+    {
+      "id": "english-0035",
+      "year": 2026,
+      "question": "I am out of gas. Can you ______ the tank for me?",
+      "options": ["show off", "storm out of", "get along with", "fill up"],
+      "answer": 3,
+      "explanation": "fill up 意指「加滿（油箱）」，句意為沒油了，請對方幫忙把油箱加滿。"
+    },
+    {
+      "id": "english-0036",
+      "year": 2026,
+      "question": "Have you ever ______ a reservation for dinner?",
+      "options": ["done", "made", "taken", "gotten"],
+      "answer": 1,
+      "explanation": "make a reservation 為固定搭配，意指「訂位」。"
+    },
+    {
+      "id": "english-0037",
+      "year": 2026,
+      "question": "Would you mind ______ my appointment with Dr. Smith?",
+      "options": ["reschedule", "to reschedule", "rescheduling", "being rescheduled"],
+      "answer": 2,
+      "explanation": "mind 後面須接動名詞；此處動名詞的邏輯主詞是「你（聽者）」去重新安排預約，為主動語態，故用 rescheduling。"
+    },
+    {
+      "id": "english-0038",
+      "year": 2026,
+      "question": "When the wind ______, the wind turbine makes electricity.",
+      "options": ["blows", "blowing", "is blown", "blow"],
+      "answer": 0,
+      "explanation": "此句為描述普遍事實的簡單現在式子句，主詞 the wind 為第三人稱單數，動詞須用 blows。"
+    },
+    {
+      "id": "english-0039",
+      "year": 2026,
+      "question": "I ______ to inform you that you have been selected as Salesperson of the Year.",
+      "options": ["please", "am pleasing", "have pleased", "am pleased"],
+      "answer": 3,
+      "explanation": "be pleased to V 為正式信函常用句型，意指「很高興通知您…」。"
+    },
+    {
+      "id": "english-0040",
+      "year": 2026,
+      "question": "If you like our general approach, I would be happy to discuss the details with you ______ your convenience.",
+      "options": ["at", "of", "in", "about"],
+      "answer": 0,
+      "explanation": "at your convenience 為固定片語，意指「在您方便的時候」。"
+    },
+    {
+      "id": "english-0041",
+      "year": 2026,
+      "question": "It's time for working out. However, neither my teacher ______ my classmates are in the gym.",
+      "options": ["or", "only", "nor", "but"],
+      "answer": 2,
+      "explanation": "neither A nor B 為固定句型，意指「既不是A也不是B」。"
+    },
+    {
+      "id": "english-0042",
+      "year": 2026,
+      "question": "______ the food is, ______ popular a restaurant gets.",
+      "options": ["Better…the most", "The better…the more", "The best…the most", "The more…better"],
+      "answer": 1,
+      "explanation": "「The + 比較級…, the + 比較級…」句型，意指「愈…就愈…」：食物愈好吃，餐廳就愈受歡迎。"
+    },
+    {
+      "id": "english-0043",
+      "year": 2026,
+      "question": "I prefer the brown sofa ______ the red one because it is more comfortable.",
+      "options": ["to", "than", "between", "over"],
+      "answer": 0,
+      "explanation": "prefer A to B 為固定搭配，意指「比起B更喜歡A」。"
+    },
+    {
+      "id": "english-0044",
+      "year": 2026,
+      "question": "______ is kind ______ you to lend me your car.",
+      "options": ["It…for", "It…of", "That…to", "What…for"],
+      "answer": 1,
+      "explanation": "It is kind of you to V 為固定句型，意指「你真好心做…」，形容人的特質用 of。"
+    },
+    {
+      "id": "english-0045",
+      "year": 2026,
+      "question": "The cherry pie Jane's mother made ______ excellent.",
+      "options": ["tasting", "was tasted", "tasted", "to taste"],
+      "answer": 2,
+      "explanation": "taste 在此作連綴動詞（感官動詞），後面直接接形容詞，意指「嚐起來…」，用主動形式 tasted 而非被動。"
+    },
+    {
+      "id": "english-0046",
+      "year": 2026,
+      "question": "Jeff is so ambitious. He used to be a sales ______ in a supermarket, and then he bought a small hardware store.",
+      "options": ["clerk", "clock", "crook", "climber"],
+      "answer": 0,
+      "explanation": "sales clerk 意指「店員、銷售員」，為固定搭配。"
+    },
+    {
+      "id": "english-0047",
+      "year": 2026,
+      "question": "He's determined to turn his small business into an international ______ with outlets throughout the world.",
+      "options": ["change", "champion", "coordination", "chain"],
+      "answer": 3,
+      "explanation": "international chain 意指「國際連鎖（企業）」，與句尾「outlets throughout the world（全球據點）」呼應。"
+    },
+    {
+      "id": "english-0048",
+      "year": 2026,
+      "question": "A new shopping mall with a lot of retail stores ______ near his house, but he's not worried about the competition.",
+      "options": ["just open", "has just opened", "was just opened", "just opening"],
+      "answer": 1,
+      "explanation": "has just opened 為現在完成式，表示「剛發生不久、對現在仍有影響」的事（新商場剛開幕）。"
+    },
+    {
+      "id": "english-0049",
+      "year": 2026,
+      "question": "A new shopping mall with a lot of retail stores has just opened near his house, but he's not worried about the ______.",
+      "options": ["construction", "dictation", "competition", "reduction"],
+      "answer": 2,
+      "explanation": "competition 意指「競爭」，句意為附近新開了一間有很多零售店的商場，但他不擔心（來自同業的）競爭。"
+    },
+    {
+      "id": "english-0050",
+      "year": 2026,
+      "question": "And people do seem ______ a lot of purchases – his cash register was full last time I was there!",
+      "options": ["to be making", "to run", "to take", "to be drawing"],
+      "answer": 0,
+      "explanation": "seem to V 為固定句型；make a purchase 意指「購買」，與句尾「收銀機滿滿的」相呼應，表示人們似乎正在大量消費。"
+    },
+    {
+      "id": "english-0051",
+      "year": 2025,
+      "question": "The newcomer isn't interested in ______ with her co-workers or trying to fit in.",
+      "options": ["venturing", "emerging", "magnifying", "socializing"],
+      "answer": 3,
+      "explanation": "socializing 意指「社交、與人互動」，呼應句意「不想和同事交流、融入群體」。"
+    },
+    {
+      "id": "english-0052",
+      "year": 2025,
+      "question": "Our company places special emphasis on ______ high-quality service.",
+      "options": ["contracting", "indicating", "maintaining", "diagnosing"],
+      "answer": 2,
+      "explanation": "maintain high-quality service 意指「維持高品質服務」，符合公司強調重點的語境。"
+    },
+    {
+      "id": "english-0053",
+      "year": 2025,
+      "question": "The T-shirt I bought from a night market has ______ to a light yellow.",
+      "options": ["faded", "fertilized", "visualized", "swayed"],
+      "answer": 0,
+      "explanation": "fade 意指「褪色」，句意為夜市買的T恤褪色成淺黃色。"
+    },
+    {
+      "id": "english-0054",
+      "year": 2025,
+      "question": "Children usually have difficulty comprehending ______ concepts like good and evil.",
+      "options": ["inferior", "predictable", "superficial", "abstract"],
+      "answer": 3,
+      "explanation": "abstract concepts 意指「抽象概念」，如善與惡這類不具體的概念，兒童通常難以理解。"
+    },
+    {
+      "id": "english-0055",
+      "year": 2025,
+      "question": "The business ______ is located in the center of the city.",
+      "options": ["province", "vendor", "district", "impulse"],
+      "answer": 2,
+      "explanation": "business district 意指「商業區」，固定搭配。"
+    },
+    {
+      "id": "english-0056",
+      "year": 2025,
+      "question": "The heavy rain lasted nearly two hours. ______, it let up before the concert started.",
+      "options": ["Additionally", "Consequently", "Fortunately", "Regrettably"],
+      "answer": 2,
+      "explanation": "Fortunately 意指「幸運地」，句意為雨在演唱會開始前停了，是件好事。"
+    },
+    {
+      "id": "english-0057",
+      "year": 2025,
+      "question": "Most people feel more comfortable when they are in ______ clothes than formal wear.",
+      "options": ["temporary", "casual", "available", "foggy"],
+      "answer": 1,
+      "explanation": "casual clothes（休閒服）與 formal wear（正式服裝）相對。"
+    },
+    {
+      "id": "english-0058",
+      "year": 2025,
+      "question": "The ______ heat of summer in southern Taiwan is sometimes unbearable.",
+      "options": ["intense", "intensive", "immersive", "cursive"],
+      "answer": 0,
+      "explanation": "intense heat 意指「酷熱」，與形似字 intensive（密集的）容易混淆，需依句意判斷。"
+    },
+    {
+      "id": "english-0059",
+      "year": 2025,
+      "question": "Paul was filled with ______ at being passed over for promotion. It was obvious that he could not swallow his anger.",
+      "options": ["interception", "resentment", "condolence", "allocation"],
+      "answer": 1,
+      "explanation": "resentment 意指「怨恨」，呼應後句「無法嚥下怒氣」。"
+    },
+    {
+      "id": "english-0060",
+      "year": 2025,
+      "question": "The luxury hotel ______ two swimming pools and a golf course.",
+      "options": ["falsifies", "motivates", "rivals", "boasts"],
+      "answer": 3,
+      "explanation": "boast 意指「以擁有…自豪、誇耀」，句意為這間豪華飯店擁有兩座游泳池和一座高爾夫球場。"
+    },
+    {
+      "id": "english-0061",
+      "year": 2025,
+      "question": "______ you agree to give me a free hand, I would like to try.",
+      "options": ["As well as", "As much as", "As long as", "As far as"],
+      "answer": 2,
+      "explanation": "As long as 意指「只要」，句意為只要你同意讓我自由發揮，我就想試試看。"
+    },
+    {
+      "id": "english-0062",
+      "year": 2025,
+      "question": "To be the top student in her class, Sharon studied as ______.",
+      "options": ["hard as possible", "hardly as possible", "harder as she could", "hardly as she could be"],
+      "answer": 0,
+      "explanation": "as + 原級形容詞/副詞 + as possible 為固定句型，意指「盡可能地…」。"
+    },
+    {
+      "id": "english-0063",
+      "year": 2025,
+      "question": "______ the weather, the athletic meetings will be held on time.",
+      "options": ["On behalf of", "Regardless of", "In favor of", "Instead of"],
+      "answer": 1,
+      "explanation": "Regardless of 意指「不論、不管」，句意為不論天氣如何，運動會都將如期舉行。"
+    },
+    {
+      "id": "english-0064",
+      "year": 2025,
+      "question": "Caught in the dark cloud of scandal, the CEO could not ______ resign from the post.",
+      "options": ["help", "but to", "help to", "but"],
+      "answer": 3,
+      "explanation": "cannot but V 為固定用法，意同 cannot help but V，表示「不得不…」。"
+    },
+    {
+      "id": "english-0065",
+      "year": 2025,
+      "question": "The priority seats are meant for ______ is old, disabled, or pregnant.",
+      "options": ["anyone", "whoever", "whomever", "those who"],
+      "answer": 1,
+      "explanation": "whoever 為複合關係代名詞，在子句中擔任主詞，須與動詞 is（單數）一致；those who 則需搭配複數動詞 are，不符合句意。"
+    },
+    {
+      "id": "english-0066",
+      "year": 2025,
+      "question": "Staying at a hotel costs ______ as renting a room in a dormitory for a week.",
+      "options": ["twice more expensive", "twice as much", "as twice much", "as twice more"],
+      "answer": 1,
+      "explanation": "twice as much as 為固定倍數比較句型。"
+    },
+    {
+      "id": "english-0067",
+      "year": 2025,
+      "question": "A lie ______ be told in any cases; if you tell a lie, you will have to tell more lies to explain it away.",
+      "options": ["ought not to", "should not to", "is not able to", "supposed not to"],
+      "answer": 0,
+      "explanation": "ought not to V 為固定用法，意指「不應該…」。"
+    },
+    {
+      "id": "english-0068",
+      "year": 2025,
+      "question": "If Mike ______ the truth about the situation, he might not have felt so upset.",
+      "options": ["knew", "has known", "had known", "knows"],
+      "answer": 2,
+      "explanation": "此為與過去事實相反的假設語氣，if 子句用過去完成式 had known，主要子句用 might have + p.p.。"
+    },
+    {
+      "id": "english-0069",
+      "year": 2025,
+      "question": "Wendy's parents were ______ when they were informed that Wendy was caught ______ on the exam.",
+      "options": ["disappointing / cheating", "disappointed / cheated", "disappointing / cheated", "disappointed / cheating"],
+      "answer": 3,
+      "explanation": "父母是感到失望的一方，用過去分詞 disappointed；catch + 人 + V-ing 表示「當場抓到某人做某事」，故用 cheating。"
+    },
+    {
+      "id": "english-0070",
+      "year": 2025,
+      "question": "Only people ______ with the methods of scholarly inquiry can get access to the lab ______ with the high-tech machines.",
+      "options": ["acquainting / equipping", "acquainted / equipped", "acquainting / equipped", "acquainted / equipping"],
+      "answer": 1,
+      "explanation": "be acquainted with 意指「熟悉」；be equipped with 意指「配備」，兩者皆為被動語態，故都用過去分詞。"
+    }
+  ]
+}

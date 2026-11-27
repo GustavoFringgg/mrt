@@ -28,8 +28,12 @@
         <span class="category-stat" data-stat="logic"></span>
       </button>
       <button class="category-card" data-action="goPracticeSetup" data-category="transport">
-        <span class="category-name">運輸規劃管理與實務</span>
+        <span class="category-name">運輸</span>
         <span class="category-stat" data-stat="transport"></span>
+      </button>
+      <button class="category-card" data-action="goPracticeSetup" data-category="english">
+        <span class="category-name">英文</span>
+        <span class="category-stat" data-stat="english"></span>
       </button>
     </section>
 
@@ -83,8 +87,8 @@
     <label class="field">
       考試模式
       <select data-field="examMode">
-        <option value="chinese">國文（25分鐘・25題）</option>
-        <option value="logic_transport">數理邏輯＋運輸規劃管理與實務（50分鐘・各20題）</option>
+        <option value="chinese_english">國文＋英文（50分鐘・各25題）</option>
+        <option value="logic_transport">數理邏輯＋運輸（50分鐘・各20題）</option>
       </select>
     </label>
 
@@ -110,8 +114,9 @@
     <div class="wrongbook-filter">
       <button class="chip active" data-filter="all">全部</button>
       <button class="chip" data-filter="chinese">國文</button>
-      <button class="chip" data-filter="transport">運輸規劃</button>
+      <button class="chip" data-filter="transport">運輸</button>
       <button class="chip" data-filter="logic">數理邏輯</button>
+      <button class="chip" data-filter="english">英文</button>
     </div>
     <div class="wrongbook-list"></div>
     <button class="btn-secondary" data-action="goHome">返回首頁</button>

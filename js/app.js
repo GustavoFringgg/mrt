@@ -112,12 +112,7 @@ const Views = {
       const stats = Storage.getCategoryStats(cat.key, ids);
       const el = document.querySelector(`[data-stat="${cat.key}"]`);
       if (!el) return;
-      if (stats.attempted === 0) {
-        el.textContent = `共 ${stats.total} 題`;
-      } else {
-        const acc = Math.round((stats.correct / stats.attempted) * 100);
-        el.textContent = `已作答 ${stats.attempted}/${stats.total}・正確率 ${acc}%`;
-      }
+      el.textContent = `共 ${stats.total} 題`;
     });
   },
 
@@ -341,7 +336,9 @@ const QuizEngine = {
       timerEl.hidden = true;
     }
 
-    root.querySelector('.quiz-question').textContent = q.question;
+    const imageHtml = q.image ? `<img class="question-image" src="${escapeHtml(q.image)}" alt="題目附圖">` : '';
+    root.querySelector('.quiz-question').innerHTML =
+      `${imageHtml}<div class="quiz-question-text">${escapeHtml(q.question)}</div>`;
 
     const optionsEl = root.querySelector('.quiz-options');
     optionsEl.innerHTML = '';
@@ -521,6 +518,7 @@ const ResultView = {
       const correctText = `${labels[item.question.answer]}. ${escapeHtml(item.question.options[item.question.answer])}`;
       return `
         <div class="review-item ${isCorrect ? 'right' : 'wrong'}">
+          ${item.question.image ? `<img class="question-image" src="${escapeHtml(item.question.image)}" alt="題目附圖">` : ''}
           <div class="review-q">${escapeHtml(item.question.question)}</div>
           <div class="review-meta">你的答案：${selText}</div>
           ${!isCorrect ? `<div class="review-meta">正確答案：${correctText}</div>` : ''}
@@ -569,6 +567,7 @@ const WrongBook = {
       div.className = 'wrongbook-item';
       const labels = ['A', 'B', 'C', 'D'];
       div.innerHTML = `
+        ${q.image ? `<img class="question-image" src="${escapeHtml(q.image)}" alt="題目附圖">` : ''}
         <div class="wb-q">${escapeHtml(q.question)}</div>
         <div class="wb-meta"><span>${escapeHtml(cat.name)}</span><span>正解：${labels[q.answer]}</span></div>
         <div class="quiz-feedback wb-detail">${q.explanation ? escapeHtml(q.explanation) : '（無解析）'}</div>
