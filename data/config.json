@@ -19,6 +19,11 @@
       "key": "english",
       "name": "英文",
       "file": "data/english.json"
+    },
+    {
+      "key": "recite",
+      "name": "國文背誦",
+      "file": "data/recite.json"
     }
   ],
   "examModes": [
