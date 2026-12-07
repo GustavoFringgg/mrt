@@ -27,6 +27,11 @@ const App = {
         });
       });
 
+      // 題庫刪除的題目若還留在錯題本，複習時會抓不到題目
+      Storage.getWrongIds().forEach(id => {
+        if (!this.state.questionsById[id]) Storage.clearWrongId(id);
+      });
+
       Router.go('home');
     } catch (err) {
       document.getElementById('app').innerHTML =
