@@ -173,6 +173,17 @@ button { font-family: inherit; }
   margin-bottom: 12px;
 }
 
+.quiz-multi-hint {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--info-tint);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 .quiz-options {
   display: flex;
   flex-direction: column;

@@ -70,6 +70,26 @@ function shuffle(arr) {
   return a;
 }
 
+const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+
+// answer 是數字為單選，是陣列（如 [1,2,3]）為複選；複選的 selected 也存成排序後的陣列
+function isMultiAnswer(q) {
+  return Array.isArray(q.answer);
+}
+
+function answerIndexes(q) {
+  return isMultiAnswer(q) ? q.answer : [q.answer];
+}
+
+function isCorrectSelection(q, sel) {
+  if (!isMultiAnswer(q)) return sel === q.answer;
+  return Array.isArray(sel) && sel.length === q.answer.length && q.answer.every(i => sel.includes(i));
+}
+
+function formatAnswer(q, indexes) {
+  return indexes.map(i => `${OPTION_LABELS[i]}. ${escapeHtml(q.options[i])}`).join('；');
+}
+
 function formatTime(sec) {
   const m = Math.floor(sec / 60).toString().padStart(2, '0');
   const s = Math.floor(sec % 60).toString().padStart(2, '0');
@@ -265,6 +285,10 @@ const Actions = {
     QuizEngine.selectOption(Number(el.dataset.index));
   },
 
+  confirmAnswer() {
+    QuizEngine.confirmAnswer();
+  },
+
   nextQuestion() {
     QuizEngine.next();
   },
@@ -337,20 +361,24 @@ const QuizEngine = {
     }
 
     const imageHtml = q.image ? `<img class="question-image" src="${escapeHtml(q.image)}" alt="題目附圖">` : '';
+    const multiHint = isMultiAnswer(q)
+      ? '<div class="quiz-multi-hint">複選題：請選出所有正確的選項</div>'
+      : '';
     root.querySelector('.quiz-question').innerHTML =
-      `${imageHtml}<div class="quiz-question-text">${escapeHtml(q.question)}</div>`;
+      `${imageHtml}${multiHint}<div class="quiz-question-text">${escapeHtml(q.question)}</div>`;
 
     const optionsEl = root.querySelector('.quiz-options');
     optionsEl.innerHTML = '';
-    const labels = ['A', 'B', 'C', 'D'];
     q.options.forEach((opt, i) => {
       const btn = document.createElement('button');
       btn.className = 'quiz-option';
       btn.dataset.action = 'selectOption';
       btn.dataset.index = i;
-      btn.innerHTML = `<span class="opt-label">${labels[i]}</span><span>${escapeHtml(opt)}</span>`;
+      btn.innerHTML = `<span class="opt-label">${OPTION_LABELS[i]}</span><span>${escapeHtml(opt)}</span>`;
       optionsEl.appendChild(btn);
     });
+
+    root.querySelector('[data-action="confirmAnswer"]').hidden = true;
 
     const feedbackEl = root.querySelector('.quiz-feedback');
     feedbackEl.hidden = true;
@@ -373,11 +401,25 @@ const QuizEngine = {
 
     if (quiz.mode === 'practice' && quiz.answered[quiz.index]) return;
 
+    if (isMultiAnswer(q)) {
+      const current = quiz.selected[quiz.index] || [];
+      const picked = current.includes(index)
+        ? current.filter(i => i !== index)
+        : current.concat(index).sort((a, b) => a - b);
+      quiz.selected[quiz.index] = picked.length ? picked : null;
+      document.querySelectorAll('.quiz-option').forEach((el, i) => {
+        el.classList.toggle('selected', picked.includes(i));
+      });
+      const btnAction = quiz.mode === 'practice' ? 'confirmAnswer' : 'nextQuestion';
+      document.querySelector(`[data-action="${btnAction}"]`).hidden = picked.length === 0;
+      return;
+    }
+
     quiz.selected[quiz.index] = index;
 
     if (quiz.mode === 'practice') {
       quiz.answered[quiz.index] = true;
-      const isCorrect = index === q.answer;
+      const isCorrect = isCorrectSelection(q, index);
       Storage.recordAnswer(q.id, isCorrect);
       this.showAnsweredState();
     } else {
@@ -389,23 +431,41 @@ const QuizEngine = {
     }
   },
 
+  confirmAnswer() {
+    const quiz = App.state.currentQuiz;
+    const q = quiz.questions[quiz.index];
+    const sel = quiz.selected[quiz.index];
+    if (quiz.answered[quiz.index] || sel === null) return;
+    quiz.answered[quiz.index] = true;
+    Storage.recordAnswer(q.id, isCorrectSelection(q, sel));
+    this.showAnsweredState();
+  },
+
   showAnsweredState() {
     const quiz = App.state.currentQuiz;
     const q = quiz.questions[quiz.index];
     const selected = quiz.selected[quiz.index];
     const root = document.querySelector('.view-quiz');
+    const correctList = answerIndexes(q);
+    const selectedList = selected === null ? [] : (isMultiAnswer(q) ? selected : [selected]);
 
     root.querySelectorAll('.quiz-option').forEach((el, i) => {
       el.disabled = true;
-      if (i === q.answer) el.classList.add('correct');
-      else if (i === selected) el.classList.add('incorrect');
+      el.classList.remove('selected');
+      if (correctList.includes(i)) el.classList.add('correct');
+      else if (selectedList.includes(i)) el.classList.add('incorrect');
     });
+    root.querySelector('[data-action="confirmAnswer"]').hidden = true;
 
     const feedbackEl = root.querySelector('.quiz-feedback');
     feedbackEl.hidden = false;
-    const isCorrect = selected === q.answer;
+    const isCorrect = isCorrectSelection(q, selected);
+    const answerLine = isMultiAnswer(q)
+      ? `<br>正確答案：${correctList.map(i => OPTION_LABELS[i]).join('、')}`
+      : '';
     feedbackEl.innerHTML =
       `<strong style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">${isCorrect ? '✓ 答對了' : '✗ 答錯了'}</strong>` +
+      answerLine +
       (q.explanation ? `<br>${escapeHtml(q.explanation)}` : '');
 
     root.querySelector('[data-action="nextQuestion"]').hidden = false;
@@ -451,7 +511,7 @@ const QuizEngine = {
     const breakdown = {};
     const list = quiz.questions.map((q, i) => {
       const sel = quiz.selected[i];
-      const isCorrect = sel === q.answer;
+      const isCorrect = isCorrectSelection(q, sel);
       if (isCorrect) correct += 1;
       if (isExam) Storage.recordAnswer(q.id, isCorrect);
 
@@ -510,12 +570,12 @@ const ResultView = {
       breakdownEl.appendChild(div);
     });
 
-    const labels = ['A', 'B', 'C', 'D'];
     const renderItem = (item, isCorrect) => {
+      const q = item.question;
       const selText = item.selected === null
         ? '未作答'
-        : `${labels[item.selected]}. ${escapeHtml(item.question.options[item.selected])}`;
-      const correctText = `${labels[item.question.answer]}. ${escapeHtml(item.question.options[item.question.answer])}`;
+        : formatAnswer(q, isMultiAnswer(q) ? item.selected : [item.selected]);
+      const correctText = formatAnswer(q, answerIndexes(q));
       return `
         <div class="review-item ${isCorrect ? 'right' : 'wrong'}">
           ${item.question.image ? `<img class="question-image" src="${escapeHtml(item.question.image)}" alt="題目附圖">` : ''}
@@ -565,11 +625,10 @@ const WrongBook = {
       const cat = App.getCategory(q.categoryKey);
       const div = document.createElement('div');
       div.className = 'wrongbook-item';
-      const labels = ['A', 'B', 'C', 'D'];
       div.innerHTML = `
         ${q.image ? `<img class="question-image" src="${escapeHtml(q.image)}" alt="題目附圖">` : ''}
         <div class="wb-q">${escapeHtml(q.question)}</div>
-        <div class="wb-meta"><span>${escapeHtml(cat.name)}</span><span>正解：${labels[q.answer]}</span></div>
+        <div class="wb-meta"><span>${escapeHtml(cat.name)}</span><span>正解：${answerIndexes(q).map(i => OPTION_LABELS[i]).join('、')}</span></div>
         <div class="quiz-feedback wb-detail">${q.explanation ? escapeHtml(q.explanation) : '（無解析）'}</div>
       `;
       listEl.appendChild(div);
