@@ -233,6 +233,7 @@ button { font-family: inherit; }
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--text);
+  white-space: pre-line;
 }
 
 .quiz-actions {
@@ -309,6 +310,7 @@ button { font-family: inherit; }
   padding: 10px;
   font-size: 0.85rem;
   line-height: 1.5;
+  white-space: pre-line;
 }
 
 /* ---- Wrong book ---- */
