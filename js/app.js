@@ -146,14 +146,31 @@ const Views = {
     const root = document.querySelector('.view-setup');
     root.querySelector('.view-title').textContent = cat.name + ' - 練習模式';
     root.dataset.category = params.category;
+    root.dataset.type = 'all';
 
     const scopeSel = document.querySelector('[data-field="scope"]');
     const countInput = document.querySelector('[data-field="count"]');
     const info = document.querySelector('.practice-info');
+    const typeFilterEl = document.querySelector('.type-filter');
+
+    const hasTypes = App.state.questionsByCategory[params.category].some(q => q.type);
+    typeFilterEl.hidden = !hasTypes;
+
+    const basePool = () => {
+      let pool = App.state.questionsByCategory[params.category];
+      if (root.dataset.type !== 'all') {
+        pool = pool.filter(q => q.type === root.dataset.type);
+      }
+      return pool;
+    };
 
     const available = () => scopeSel.value === 'wrongOnly'
-      ? Storage.getWrongIds(params.category).length
-      : App.state.questionsByCategory[params.category].length;
+      ? Storage.getWrongIds(params.category).filter(id => {
+          if (root.dataset.type === 'all') return true;
+          const q = App.state.questionsById[id];
+          return q && q.type === root.dataset.type;
+        }).length
+      : basePool().length;
 
     const refreshInfo = () => {
       const n = available();
@@ -173,6 +190,17 @@ const Views = {
       countInput.value = Math.min(10, n) || min;
       refreshInfo();
     };
+
+    if (hasTypes) {
+      typeFilterEl.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          typeFilterEl.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          root.dataset.type = chip.dataset.type;
+          onScopeChange();
+        });
+      });
+    }
 
     scopeSel.addEventListener('change', onScopeChange);
     countInput.addEventListener('input', refreshInfo);
@@ -233,6 +261,7 @@ const Actions = {
   startPractice() {
     const setupEl = document.querySelector('.view-setup');
     const categoryKey = setupEl.dataset.category;
+    const typeFilter = setupEl.dataset.type || 'all';
     const scope = document.querySelector('[data-field="scope"]').value;
     const countInput = document.querySelector('[data-field="count"]');
 
@@ -240,6 +269,9 @@ const Actions = {
     if (scope === 'wrongOnly') {
       const wrongIds = new Set(Storage.getWrongIds(categoryKey));
       pool = pool.filter(q => wrongIds.has(q.id));
+    }
+    if (typeFilter !== 'all') {
+      pool = pool.filter(q => q.type === typeFilter);
     }
     if (pool.length === 0) {
       alert('目前這個範圍沒有題目可以練習。');

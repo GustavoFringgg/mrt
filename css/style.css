@@ -314,7 +314,8 @@ button { font-family: inherit; }
 }
 
 /* ---- Wrong book ---- */
-.wrongbook-filter { display: flex; gap: 8px; flex-wrap: wrap; }
+.wrongbook-filter, .type-filter { display: flex; gap: 8px; flex-wrap: wrap; }
+.type-filter[hidden] { display: none; }
 
 .chip {
   border: 1px solid var(--border);

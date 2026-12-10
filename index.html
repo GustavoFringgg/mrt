@@ -59,6 +59,12 @@
         <option value="wrongOnly">只練錯過的題目</option>
       </select>
     </label>
+    <div class="type-filter" hidden>
+      <button class="chip active" data-type="all">全部</button>
+      <button class="chip" data-type="original">原始考古題</button>
+      <button class="chip" data-type="moc">自製模擬題</button>
+      <button class="chip" data-type="other">其他來源考古題</button>
+    </div>
     <label class="field">
       題數（隨機抽題）
       <input type="number" data-field="count" min="5" value="10">
