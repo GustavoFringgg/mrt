@@ -11,6 +11,11 @@
       "file": "data/logic.json"
     },
     {
+      "key": "logicMoc",
+      "name": "數理(模擬)",
+      "file": "data/moc-logic.json"
+    },
+    {
       "key": "transport",
       "name": "運輸",
       "file": "data/transport.json"

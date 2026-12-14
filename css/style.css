@@ -377,6 +377,13 @@ button { font-family: inherit; }
 
 .stat-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); }
 
+/* ---- 常見公式 ---- */
+.formula-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.formula-tex { overflow-x: auto; padding: 8px 0; }
+.formula-tex .katex-display { margin: 0.4em 0; }
+.formula-note { font-size: 0.82rem; color: var(--text-muted); white-space: pre-line; line-height: 1.7; }
+.formula-label { font-size: 0.85rem; font-weight: 500; color: var(--primary-dark); margin-top: 6px; }
+
 /* ---- 首頁排行榜 ---- */
 .rank-item { padding: 12px 0; border-top: 1px solid var(--border); }
 .rank-item:first-of-type { border-top: none; padding-top: 4px; }

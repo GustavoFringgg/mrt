@@ -107,6 +107,93 @@ function formatTime(sec) {
   return m + ':' + s;
 }
 
+// ===================== 常見公式 =====================
+// 新增公式：在陣列加一筆 { name, tex, note? }，tex 為 LaTeX
+
+const FORMULAS = [
+  {
+    name: '排容原理',
+    tex: String.raw`|A \cup B| = |A| + |B| - |A \cap B|`,
+    note: '兩集合聯集的元素個數 = 各自個數相加，再扣掉重複算到的交集。',
+  },
+  {
+    name: '等差數列',
+    items: [
+      { label: '第 n 項（一般項）：一個數', tex: String.raw`a_n = a_1 + (n-1) \times d` },
+      { label: '前 N 項的和：一堆數加起來', tex: String.raw`S_N = \frac{N}{2} \times [2a_1 + (N-1)d]` },
+    ],
+    note: 'a₁ 為首項，d 為公差，n、N 都是「項數」。\n'
+      + '問「第幾項是多少」用 aₙ；問「前幾項加起來」用 S_N。\n'
+      + '例：1, 3, 5, 7, 9（a₁ = 1，d = 2）\n'
+      + '・第 3 項 a₃ = 1 + (3−1)×2 = 5（只有這一項）\n'
+      + '・前 3 項和 S₃ = ½×3×[2×1 + (3−1)×2] = 9（1 + 3 + 5）',
+  },
+  {
+    name: '等比數列',
+    items: [
+      { label: '第 n 項（一般項）：一個數', tex: String.raw`a_n = a_1 \times r^{\,n-1}` },
+      { label: '前 N 項的和（r ≠ 1）：一堆數加起來', tex: String.raw`S_N = \frac{a_1 \times (1 - r^N)}{1 - r}` },
+    ],
+    note: 'a₁ 為首項，r 為公比（後項 ÷ 前項），n、N 都是「項數」。\n'
+      + '若 r = 1，每項都相同，和直接是 S_N = N × a₁。\n'
+      + '例：2, 6, 18, 54（a₁ = 2，r = 3）\n'
+      + '・第 4 項 a₄ = 2 × 3³ = 54（只有這一項）\n'
+      + '・前 4 項和 S₄ = 2 × (1 − 3⁴) ÷ (1 − 3) = 2 × (−80) ÷ (−2) = −160 ÷ (−2) = 80',
+  },
+  {
+    name: '直線方程式（斜截式）',
+    tex: String.raw`y = m \times x + b`,
+    note: 'm 為斜率，b 為 y 截距（x = 0 時的 y 值）。',
+  },
+  {
+    name: '斜率',
+    tex: String.raw`m = \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}`,
+    note: '斜率 = y 的變化量 ÷ x 的變化量。',
+  },
+  {
+    name: '除法原理',
+    tex: String.raw`\text{被除式} = \text{除式} \times \text{商式} + \text{餘式}`,
+    note: '整數與多項式的除法都適用；餘式的次數（或餘數）必須小於除式。',
+  },
+  {
+    name: '畢氏定理（直角三角形）',
+    tex: String.raw`a^2 + b^2 = c^2`,
+    note: 'a、b 為直角邊，c 為斜邊（最長邊）。',
+  },
+  {
+    name: '平均速率',
+    tex: String.raw`\text{平均速率} = \frac{\text{總距離}}{\text{總時間}}`,
+    note: '是「總距離 ÷ 總時間」，不是各段速率相加再除以段數。',
+  },
+  {
+    name: '距離、速率、時間',
+    tex: String.raw`\text{距離} = \text{速率} \times \text{時間}`,
+    note: '移項後：速率 = 距離 ÷ 時間；時間 = 距離 ÷ 速率。',
+  },
+  {
+    name: '扇形弧長',
+    tex: String.raw`\text{弧長} = \frac{\text{圓心角}}{360^\circ} \times 2\pi \times \text{半徑}`,
+    note: '圓錐展開成扇形時：扇形弧長 = 底圓周長。',
+  },
+  {
+    name: '直線切割平面（最多塊數）',
+    tex: String.raw`\text{最多塊數} = \frac{n^2 + n + 2}{2}`,
+    note: 'n 條直線切割平面，最多可分成的區域數。n = 1, 2, 3, 4 → 2, 4, 7, 11。',
+  },
+  {
+    name: '平面切割空間（最多塊數）',
+    tex: String.raw`\text{最多塊數} = \frac{n^3 + 5n + 6}{6}`,
+    note: 'n 個平面切割空間，最多可分成的區域數。n = 1, 2, 3, 4 → 2, 4, 8, 15。',
+  },
+];
+
+function renderTex(tex) {
+  if (window.katex) {
+    return window.katex.renderToString(tex, { displayMode: true, throwOnError: false });
+  }
+  return `<code>${escapeHtml(tex)}</code>`; // KaTeX 沒載入（例如離線）時顯示原始 LaTeX
+}
+
 // ===================== Router =====================
 
 const Router = {
@@ -242,6 +329,18 @@ const Views = {
     ResultView.render(params.result);
   },
 
+  formulas() {
+    const list = document.querySelector('.formula-list');
+    list.innerHTML = FORMULAS.map(f => `
+      <div class="stat-card formula-card">
+        <h3>${escapeHtml(f.name)}</h3>
+        ${(f.items || [{ tex: f.tex }]).map(it => `
+          ${it.label ? `<div class="formula-label">${escapeHtml(it.label)}</div>` : ''}
+          <div class="formula-tex">${renderTex(it.tex)}</div>`).join('')}
+        ${f.note ? `<div class="formula-note">${escapeHtml(f.note)}</div>` : ''}
+      </div>`).join('');
+  },
+
   'wrong-book'() {
     WrongBook.render('all');
   },
@@ -263,6 +362,7 @@ const Actions = {
   goExamSetup() { Router.go('exam-setup'); },
   goWrongBook() { Router.go('wrong-book'); },
   goStats() { Router.go('stats'); },
+  goFormulas() { Router.go('formulas'); },
 
   startPractice() {
     const setupEl = document.querySelector('.view-setup');

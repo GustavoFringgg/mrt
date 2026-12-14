@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>台中捷運控制工程師 考古題練習</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,6 +29,10 @@
         <span class="category-name">數理邏輯</span>
         <span class="category-stat" data-stat="logic"></span>
       </button>
+      <button class="category-card" data-action="goPracticeSetup" data-category="logicMoc">
+        <span class="category-name">數理(模擬)</span>
+        <span class="category-stat" data-stat="logicMoc"></span>
+      </button>
       <button class="category-card" data-action="goPracticeSetup" data-category="transport">
         <span class="category-name">運輸</span>
         <span class="category-stat" data-stat="transport"></span>
@@ -45,6 +51,7 @@
       <button class="menu-item" data-action="goExamSetup">⏱ 限時模擬考</button>
       <button class="menu-item" data-action="goWrongBook">📕 錯題本</button>
       <button class="menu-item" data-action="goStats">📊 學習統計</button>
+      <button class="menu-item" data-action="goFormulas">📐 常見公式</button>
     </section>
 
     <section class="exam-records"></section>
@@ -141,6 +148,14 @@
     <h2 class="view-title">學習統計</h2>
     <div class="stats-cards"></div>
     <button class="btn-danger" data-action="resetStats">重設所有紀錄</button>
+    <button class="btn-secondary" data-action="goHome">返回首頁</button>
+  </div>
+</template>
+
+<template id="view-formulas">
+  <div class="view view-formulas">
+    <h2 class="view-title">常見公式</h2>
+    <div class="formula-list"></div>
     <button class="btn-secondary" data-action="goHome">返回首頁</button>
   </div>
 </template>
