@@ -21,8 +21,10 @@ const App = {
 
       results.forEach((data, i) => {
         const cat = config.categories[i];
-        this.state.questionsByCategory[cat.key] = data.questions;
-        data.questions.forEach(q => {
+        // disable: true 的題目保留在 JSON 但不顯示、不出題
+        const active = data.questions.filter(q => !q.disable);
+        this.state.questionsByCategory[cat.key] = active;
+        active.forEach(q => {
           this.state.questionsById[q.id] = { ...q, categoryKey: cat.key };
         });
       });
