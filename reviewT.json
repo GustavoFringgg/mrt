@@ -1,0 +1,181 @@
+{
+  "description": "t1（114年度台中捷運控制工程師甄試）前25題數理題的題型分類，對應 data/logic.json 的題目 id。用途：依題型比重出模擬題。",
+  "source": {
+    "pdf": "QUESTION/transport/t1.pdf",
+    "annotatedPdf": "QUESTION/transport/t1_標註.pdf",
+    "logicJson": "data/logic.json",
+    "year": 2025,
+    "totalQuestions": 40,
+    "mathQuestions": 25,
+    "transportQuestions": 15
+  },
+  "notes": [
+    "PDF 第5題為官方送分題，logic.json 沒有收錄，所以 PDF 第6題起 id 比題號少1。",
+    "排名相同者為並列。percentOfMath 為佔前25題數理題的比例，percentOfAll 為佔全部40題的比例。",
+    "t2（110年）趨勢較偏高中數學與幾何，決定以 t1 的生活應用題方向為主要出題依據。",
+    "PDF第26到40題為運輸規劃，不在本表的 logic.json 對照範圍內。"
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "category": "和差倍/比例",
+      "count": 4,
+      "percentOfMath": 16,
+      "percentOfAll": 10,
+      "questions": [
+        { "pdf": 3, "id": "logic-0003" },
+        { "pdf": 6, "id": "logic-0005" },
+        { "pdf": 13, "id": "logic-0012" },
+        { "pdf": 17, "id": "logic-0016" }
+      ]
+    },
+    {
+      "rank": 1,
+      "category": "幾何/空間",
+      "count": 4,
+      "percentOfMath": 16,
+      "percentOfAll": 10,
+      "questions": [
+        { "pdf": 2, "id": "logic-0002" },
+        { "pdf": 5, "id": null, "note": "官方送分，logic.json 無此題" },
+        { "pdf": 10, "id": "logic-0009" },
+        { "pdf": 20, "id": "logic-0019" }
+      ]
+    },
+    {
+      "rank": 3,
+      "category": "速率距離時間",
+      "count": 3,
+      "percentOfMath": 12,
+      "percentOfAll": 7.5,
+      "questions": [
+        { "pdf": 8, "id": "logic-0007" },
+        { "pdf": 11, "id": "logic-0010" },
+        { "pdf": 14, "id": "logic-0013" }
+      ]
+    },
+    {
+      "rank": 3,
+      "category": "生活情境計數",
+      "count": 3,
+      "percentOfMath": 12,
+      "percentOfAll": 7.5,
+      "questions": [
+        { "pdf": 12, "id": "logic-0011" },
+        { "pdf": 16, "id": "logic-0015" },
+        { "pdf": 22, "id": "logic-0021" }
+      ]
+    },
+    {
+      "rank": 5,
+      "category": "定價成本",
+      "count": 2,
+      "percentOfMath": 8,
+      "percentOfAll": 5,
+      "questions": [
+        { "pdf": 4, "id": "logic-0004" },
+        { "pdf": 18, "id": "logic-0017" }
+      ]
+    },
+    {
+      "rank": 5,
+      "category": "工作量",
+      "count": 2,
+      "percentOfMath": 8,
+      "percentOfAll": 5,
+      "questions": [
+        { "pdf": 7, "id": "logic-0006" },
+        { "pdf": 15, "id": "logic-0014" }
+      ]
+    },
+    {
+      "rank": 5,
+      "category": "數論/整數",
+      "count": 2,
+      "percentOfMath": 8,
+      "percentOfAll": 5,
+      "questions": [
+        { "pdf": 1, "id": "logic-0001" },
+        { "pdf": 19, "id": "logic-0018" }
+      ]
+    },
+    {
+      "rank": 5,
+      "category": "集合容斥",
+      "count": 2,
+      "percentOfMath": 8,
+      "percentOfAll": 5,
+      "questions": [
+        { "pdf": 9, "id": "logic-0008" },
+        { "pdf": 23, "id": "logic-0022" }
+      ]
+    },
+    {
+      "rank": 9,
+      "category": "排列組合",
+      "count": 1,
+      "percentOfMath": 4,
+      "percentOfAll": 2.5,
+      "questions": [
+        { "pdf": 21, "id": "logic-0020" }
+      ]
+    },
+    {
+      "rank": 9,
+      "category": "機率",
+      "count": 1,
+      "percentOfMath": 4,
+      "percentOfAll": 2.5,
+      "questions": [
+        { "pdf": 24, "id": "logic-0023" }
+      ]
+    },
+    {
+      "rank": 9,
+      "category": "邏輯推理",
+      "count": 1,
+      "percentOfMath": 4,
+      "percentOfAll": 2.5,
+      "questions": [
+        { "pdf": 25, "id": "logic-0024" }
+      ]
+    }
+  ],
+  "mergedGroups": [
+    {
+      "group": "生活應用題",
+      "includes": ["速率距離時間", "工作量", "定價成本", "生活情境計數"],
+      "count": 10,
+      "percentOfMath": 40,
+      "pdf": [4, 7, 8, 11, 12, 14, 15, 16, 18, 22]
+    },
+    {
+      "group": "和差倍/比例",
+      "includes": ["和差倍/比例"],
+      "count": 4,
+      "percentOfMath": 16,
+      "pdf": [3, 6, 13, 17]
+    },
+    {
+      "group": "幾何/空間",
+      "includes": ["幾何/空間"],
+      "count": 4,
+      "percentOfMath": 16,
+      "pdf": [2, 5, 10, 20]
+    },
+    {
+      "group": "集合與計數",
+      "includes": ["集合容斥", "排列組合", "機率"],
+      "count": 4,
+      "percentOfMath": 16,
+      "pdf": [9, 21, 23, 24]
+    },
+    {
+      "group": "數論+邏輯",
+      "includes": ["數論/整數", "邏輯推理"],
+      "count": 3,
+      "percentOfMath": 12,
+      "pdf": [1, 19, 25]
+    }
+  ]
+}

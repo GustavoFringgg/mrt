@@ -28,21 +28,15 @@
   ],
   "examModes": [
     {
-      "key": "chinese_english",
-      "label": "國文＋英文",
+      "key": "full",
+      "label": "綜合模擬考",
       "minutes": 50,
       "parts": [
-        { "category": "chinese", "count": 25 },
-        { "category": "english", "count": 25 }
-      ]
-    },
-    {
-      "key": "logic_transport",
-      "label": "數理邏輯＋運輸",
-      "minutes": 50,
-      "parts": [
-        { "category": "logic", "count": 20 },
-        { "category": "transport", "count": 20 }
+        { "category": "chinese", "count": 10 },
+        { "category": "english", "count": 5, "kind": "vocab", "label": "英文（單字）" },
+        { "category": "english", "count": 5, "kind": "grammar", "label": "英文（文法）" },
+        { "category": "logic", "count": 15 },
+        { "category": "transport", "count": 15 }
       ]
     }
   ]

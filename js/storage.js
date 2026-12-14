@@ -2,7 +2,7 @@
 // 結構：
 // progress: { [questionId]: { correctCount, wrongCount, lastResult, lastAt } }
 // wrongBook: { [questionId]: true }   -- 目前仍答錯、尚未訂正成功的題目
-// examHistory: [ { id, category, categoryName, score, total, correct, durationSec, finishedAt } ]
+// examHistory: [ { id, category, score(百分比), points(實際分數), total, correct, breakdown(各科答對), durationSec(花費秒數), finishedAt } ]  -- 新的在最前面
 
 const Storage = (() => {
   const KEYS = {
@@ -82,7 +82,7 @@ const Storage = (() => {
   function addExamResult(result) {
     const history = getExamHistory();
     history.unshift(result);
-    write(KEYS.examHistory, history.slice(0, 50));
+    write(KEYS.examHistory, history.slice(0, 500)); // 排行榜要看歷史最高分，保留多一點
   }
 
   function getCategoryStats(categoryKey, allQuestionIds) {

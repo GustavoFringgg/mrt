@@ -9,7 +9,7 @@
 <body>
 
 <header class="app-header">
-  <h1 onclick="Router.go('home')">捷運考古題練習</h1>
+  <h1><a href="index.html">捷運考古題練習</a></h1>
 </header>
 
 <main id="app"></main>
@@ -46,6 +46,8 @@
       <button class="menu-item" data-action="goWrongBook">📕 錯題本</button>
       <button class="menu-item" data-action="goStats">📊 學習統計</button>
     </section>
+
+    <section class="exam-records"></section>
   </div>
 </template>
 
@@ -98,8 +100,7 @@
     <label class="field">
       考試模式
       <select data-field="examMode">
-        <option value="chinese_english">國文＋英文（50分鐘・各25題）</option>
-        <option value="logic_transport">數理邏輯＋運輸（50分鐘・各20題）</option>
+        <option value="full">綜合模擬考（50分鐘・50題）</option>
       </select>
     </label>
 
@@ -123,12 +124,12 @@
   <div class="view view-wrongbook">
     <h2 class="view-title">錯題本</h2>
     <div class="wrongbook-filter">
-      <button class="chip active" data-filter="all">全部</button>
-      <button class="chip" data-filter="chinese">國文</button>
-      <button class="chip" data-filter="transport">運輸</button>
-      <button class="chip" data-filter="logic">數理邏輯</button>
-      <button class="chip" data-filter="english">英文</button>
-      <button class="chip" data-filter="recite">國文背誦</button>
+      <button class="chip active" data-action="wrongbookFilter" data-filter="all">全部</button>
+      <button class="chip" data-action="wrongbookFilter" data-filter="chinese">國文</button>
+      <button class="chip" data-action="wrongbookFilter" data-filter="transport">運輸</button>
+      <button class="chip" data-action="wrongbookFilter" data-filter="logic">數理邏輯</button>
+      <button class="chip" data-action="wrongbookFilter" data-filter="english">英文</button>
+      <button class="chip" data-action="wrongbookFilter" data-filter="recite">國文背誦</button>
     </div>
     <div class="wrongbook-list"></div>
     <button class="btn-secondary" data-action="goHome">返回首頁</button>

@@ -44,6 +44,11 @@ html, body {
   font-weight: 500;
   max-width: var(--max-width);
   margin-inline: auto;
+}
+
+.app-header h1 a {
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -87,6 +92,8 @@ html, body {
 .category-stat { font-size: 0.75rem; color: var(--text-muted); }
 
 .menu-list { display: flex; flex-direction: column; gap: 10px; }
+.exam-records { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.exam-records:empty { display: none; }
 
 .menu-item {
   background: var(--surface);
@@ -369,6 +376,23 @@ button { font-family: inherit; }
 .stat-bar > span { display: block; height: 100%; background: var(--success); }
 
 .stat-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); }
+
+/* ---- 首頁排行榜 ---- */
+.rank-item { padding: 12px 0; border-top: 1px solid var(--border); }
+.rank-item:first-of-type { border-top: none; padding-top: 4px; }
+.rank-head { display: flex; align-items: baseline; gap: 12px; }
+.rank-no { font-weight: 700; color: var(--primary); min-width: 2.2em; }
+.rank-score { font-size: 1.15rem; font-weight: 600; color: var(--text); }
+.rank-time { margin-left: auto; font-size: 0.85rem; color: var(--text-muted); }
+.rank-subjects { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-left: calc(2.2em + 12px); }
+.rank-chip {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.rank-chip b { color: var(--text); font-weight: 500; margin-right: 2px; }
 
 /* ---- Responsive ---- */
 @media (max-width: 420px) {

@@ -13,7 +13,9 @@
         "tight"
       ],
       "answer": 3,
-      "explanation": "tight schedule 意指「緊湊、滿檔的行程」，符合「幾乎找不到時間吃午餐」的語境；hasty（匆忙的）、routine（例行的）、diligent（勤勉的）皆不合句意。"
+      "explanation": "tight schedule 意指「緊湊、滿檔的行程」，符合「幾乎找不到時間吃午餐」的語境；hasty（匆忙的）、routine（例行的）、diligent（勤勉的）皆不合句意。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0002",
@@ -26,7 +28,9 @@
         "elementary"
       ],
       "answer": 2,
-      "explanation": "amateur writer 指「業餘作家」，與「成為職業小說家之前」、「把寫作當興趣」的語境相符。"
+      "explanation": "amateur writer 指「業餘作家」，與「成為職業小說家之前」、「把寫作當興趣」的語境相符。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0003",
@@ -39,7 +43,9 @@
         "inspiration"
       ],
       "answer": 0,
-      "explanation": "vacancy 意指「職缺」，句意為「公司有一個資深會計的職缺，很多人應徵」。"
+      "explanation": "vacancy 意指「職缺」，句意為「公司有一個資深會計的職缺，很多人應徵」。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0004",
@@ -52,7 +58,9 @@
         "positive"
       ],
       "answer": 2,
-      "explanation": "sensitive to sunlight 意指「對陽光敏感」，所以這些動物白天會待在陰涼處。"
+      "explanation": "sensitive to sunlight 意指「對陽光敏感」，所以這些動物白天會待在陰涼處。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0005",
@@ -65,7 +73,9 @@
         "disturb"
       ],
       "answer": 1,
-      "explanation": "identify 意指「辨識、認出」，句意為僅憑腳步聲就能認出同事。"
+      "explanation": "identify 意指「辨識、認出」，句意為僅憑腳步聲就能認出同事。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0006",
@@ -78,7 +88,9 @@
         "crisis"
       ],
       "answer": 3,
-      "explanation": "water crisis 意指「水資源危機」，符合長期缺雨導致嚴重缺水的語境。"
+      "explanation": "water crisis 意指「水資源危機」，符合長期缺雨導致嚴重缺水的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0007",
@@ -91,7 +103,9 @@
         "propose"
       ],
       "answer": 0,
-      "explanation": "cancel 意指「取消」，因大雨導致多條步道封閉，只好取消健行行程。"
+      "explanation": "cancel 意指「取消」，因大雨導致多條步道封閉，只好取消健行行程。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0008",
@@ -104,7 +118,9 @@
         "homework"
       ],
       "answer": 2,
-      "explanation": "career 意指「職業生涯」，句意為醫學院畢業後，開始她在城市醫院擔任外科醫師的職業生涯。"
+      "explanation": "career 意指「職業生涯」，句意為醫學院畢業後，開始她在城市醫院擔任外科醫師的職業生涯。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0009",
@@ -117,7 +133,9 @@
         "delayed"
       ],
       "answer": 3,
-      "explanation": "delayed 意指「延誤」，句意為公路塞車使抵達機場的時間延後了兩小時。"
+      "explanation": "delayed 意指「延誤」，句意為公路塞車使抵達機場的時間延後了兩小時。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0010",
@@ -130,7 +148,9 @@
         "unlikely"
       ],
       "answer": 0,
-      "explanation": "believable account 意指「可信的說法」，目擊者提供可信的敘述，協助警方找到真相，故不可能是 unlikely（不太可能的）。"
+      "explanation": "believable account 意指「可信的說法」，目擊者提供可信的敘述，協助警方找到真相，故不可能是 unlikely（不太可能的）。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0011",
@@ -143,7 +163,9 @@
         "was regarding"
       ],
       "answer": 1,
-      "explanation": "此處為分詞構句，building 與 regard（視為）是被動關係（building 被視為文化地標），故用過去分詞 regarded 修飾 building。"
+      "explanation": "此處為分詞構句，building 與 regard（視為）是被動關係（building 被視為文化地標），故用過去分詞 regarded 修飾 building。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0012",
@@ -156,7 +178,9 @@
         "Towards"
       ],
       "answer": 0,
-      "explanation": "Instead of + V-ing 意指「與其…（不如）」，句意為與其把時間浪費在社群媒體上，學生應該更專注於學業。"
+      "explanation": "Instead of + V-ing 意指「與其…（不如）」，句意為與其把時間浪費在社群媒體上，學生應該更專注於學業。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0013",
@@ -169,7 +193,9 @@
         "in that"
       ],
       "answer": 0,
-      "explanation": "be seen as 為固定搭配，意指「被視為」，句意為笑聲常被視為紓解壓力、增進健康的一種方式。"
+      "explanation": "be seen as 為固定搭配，意指「被視為」，句意為笑聲常被視為紓解壓力、增進健康的一種方式。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0014",
@@ -182,7 +208,9 @@
         "leading to"
       ],
       "answer": 2,
-      "explanation": "based on 意指「根據」，句意為他根據學生的回饋，發展出一套新的教學方法。"
+      "explanation": "based on 意指「根據」，句意為他根據學生的回饋，發展出一套新的教學方法。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0015",
@@ -195,7 +223,9 @@
         "at"
       ],
       "answer": 1,
-      "explanation": "have an impact on 為固定搭配，意指「對…有影響」，句意為長時間使用電腦可能對視力有負面影響。"
+      "explanation": "have an impact on 為固定搭配，意指「對…有影響」，句意為長時間使用電腦可能對視力有負面影響。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0016",
@@ -208,7 +238,9 @@
         "released"
       ],
       "answer": 3,
-      "explanation": "be released 意指電影「上映」，句意為他的新電影昨天在全國戲院上映。"
+      "explanation": "be released 意指電影「上映」，句意為他的新電影昨天在全國戲院上映。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0017",
@@ -221,7 +253,9 @@
         "Being believing"
       ],
       "answer": 1,
-      "explanation": "此為分詞構句，主詞 they 與 believe 為主動關係（他們相信），故用現在分詞 Believing 開頭。"
+      "explanation": "此為分詞構句，主詞 they 與 believe 為主動關係（他們相信），故用現在分詞 Believing 開頭。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0018",
@@ -234,7 +268,9 @@
         "whose"
       ],
       "answer": 2,
-      "explanation": "先行詞 entrepreneur 為「人」，且在子句中擔任主詞（他共同創辦了蘋果），關係代名詞應用 who。"
+      "explanation": "先行詞 entrepreneur 為「人」，且在子句中擔任主詞（他共同創辦了蘋果），關係代名詞應用 who。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0019",
@@ -247,7 +283,9 @@
         "measuring"
       ],
       "answer": 3,
-      "explanation": "介系詞 after 後面需接動名詞，故用 measuring（量體溫之後）。"
+      "explanation": "介系詞 after 後面需接動名詞，故用 measuring（量體溫之後）。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0020",
@@ -260,7 +298,9 @@
         "have"
       ],
       "answer": 0,
-      "explanation": "「one of + 複數名詞」句型中，真正的主詞是 one（單數），動詞須用單數形式 is。"
+      "explanation": "「one of + 複數名詞」句型中，真正的主詞是 one（單數），動詞須用單數形式 is。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0021",
@@ -273,7 +313,9 @@
         "yet"
       ],
       "answer": 1,
-      "explanation": "此處 for 作連接詞，意指「因為」，用來補充說明前一句的原因：因為每年有許多鯨魚游經台灣海岸，所以很容易發現牠們。"
+      "explanation": "此處 for 作連接詞，意指「因為」，用來補充說明前一句的原因：因為每年有許多鯨魚游經台灣海岸，所以很容易發現牠們。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0022",
@@ -286,7 +328,9 @@
         "will become"
       ],
       "answer": 2,
-      "explanation": "現在完成式 has become 表示「從過去持續到現在」逐漸成為熱門活動，呼應句首 Today（如今）所強調的現狀。"
+      "explanation": "現在完成式 has become 表示「從過去持續到現在」逐漸成為熱門活動，呼應句首 Today（如今）所強調的現狀。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0023",
@@ -299,7 +343,9 @@
         "which"
       ],
       "answer": 1,
-      "explanation": "when 在此引導時間子句，意指「這段期間」，說明六月到八月這段時間海面平靜。"
+      "explanation": "when 在此引導時間子句，意指「這段期間」，說明六月到八月這段時間海面平靜。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0024",
@@ -312,7 +358,9 @@
         "over"
       ],
       "answer": 0,
-      "explanation": "around 意指「大約」，句意為賞鯨行程通常持續大約二到三小時。"
+      "explanation": "around 意指「大約」，句意為賞鯨行程通常持續大約二到三小時。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0025",
@@ -325,7 +373,9 @@
         "approaches"
       ],
       "answer": 3,
-      "explanation": "approach 意指「接近」，句意為當鯨魚接近船隻時，船上的人通常會非常興奮。"
+      "explanation": "approach 意指「接近」，句意為當鯨魚接近船隻時，船上的人通常會非常興奮。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0026",
@@ -338,7 +388,9 @@
         "manage"
       ],
       "answer": 2,
-      "explanation": "note that... 為常用片語，意指「請注意、留意」；quote（引用）、confine（侷限）、manage（設法）皆不符合「告知營業時間」的語境。"
+      "explanation": "note that... 為常用片語，意指「請注意、留意」；quote（引用）、confine（侷限）、manage（設法）皆不符合「告知營業時間」的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0027",
@@ -351,7 +403,9 @@
         "pitch"
       ],
       "answer": 1,
-      "explanation": "take this opportunity to V 為固定片語，意指「藉此機會做…」，常用於正式信件開頭。"
+      "explanation": "take this opportunity to V 為固定片語，意指「藉此機會做…」，常用於正式信件開頭。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0028",
@@ -364,7 +418,9 @@
         "produce"
       ],
       "answer": 1,
-      "explanation": "postpone 意指「延後」，句意為想先把手邊的事做完，請求把對話延後五分鐘。"
+      "explanation": "postpone 意指「延後」，句意為想先把手邊的事做完，請求把對話延後五分鐘。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0029",
@@ -377,7 +433,9 @@
         "automatic"
       ],
       "answer": 3,
-      "explanation": "automatic 意指「自動的」，句意為咖啡機設定好之後會自己在早上啟動。"
+      "explanation": "automatic 意指「自動的」，句意為咖啡機設定好之後會自己在早上啟動。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0030",
@@ -390,7 +448,9 @@
         "resignation"
       ],
       "answer": 1,
-      "explanation": "the potential to be... 為固定搭配，意指「成為…的潛力」。"
+      "explanation": "the potential to be... 為固定搭配，意指「成為…的潛力」。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0031",
@@ -403,7 +463,9 @@
         "urgent"
       ],
       "answer": 1,
-      "explanation": "be dependent upon 意指「依賴於…」，句意為人類嬰兒要依賴父母好幾年。"
+      "explanation": "be dependent upon 意指「依賴於…」，句意為人類嬰兒要依賴父母好幾年。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0032",
@@ -416,7 +478,9 @@
         "drinkable"
       ],
       "answer": 0,
-      "explanation": "suitable for 意指「適合於…」，句意為詢問藍色洋裝是否適合參加喪禮。"
+      "explanation": "suitable for 意指「適合於…」，句意為詢問藍色洋裝是否適合參加喪禮。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0033",
@@ -429,7 +493,9 @@
         "substitute"
       ],
       "answer": 2,
-      "explanation": "attitude 意指「態度」，與形似字 altitude（海拔）、aptitude（性向）容易混淆，需依句意判斷。"
+      "explanation": "attitude 意指「態度」，與形似字 altitude（海拔）、aptitude（性向）容易混淆，需依句意判斷。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0034",
@@ -442,7 +508,9 @@
         "bans"
       ],
       "answer": 3,
-      "explanation": "ban 意指「禁止」，句意為某些國家立法禁止開車時使用手機。"
+      "explanation": "ban 意指「禁止」，句意為某些國家立法禁止開車時使用手機。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0035",
@@ -455,7 +523,9 @@
         "fill up"
       ],
       "answer": 3,
-      "explanation": "fill up 意指「加滿（油箱）」，句意為沒油了，請對方幫忙把油箱加滿。"
+      "explanation": "fill up 意指「加滿（油箱）」，句意為沒油了，請對方幫忙把油箱加滿。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0036",
@@ -468,7 +538,9 @@
         "gotten"
       ],
       "answer": 1,
-      "explanation": "make a reservation 為固定搭配，意指「訂位」。"
+      "explanation": "make a reservation 為固定搭配，意指「訂位」。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0037",
@@ -481,7 +553,9 @@
         "being rescheduled"
       ],
       "answer": 2,
-      "explanation": "mind 後面須接動名詞；此處動名詞的邏輯主詞是「你（聽者）」去重新安排預約，為主動語態，故用 rescheduling。"
+      "explanation": "mind 後面須接動名詞；此處動名詞的邏輯主詞是「你（聽者）」去重新安排預約，為主動語態，故用 rescheduling。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0038",
@@ -494,7 +568,9 @@
         "blow"
       ],
       "answer": 0,
-      "explanation": "此句為描述普遍事實的簡單現在式子句，主詞 the wind 為第三人稱單數，動詞須用 blows。"
+      "explanation": "此句為描述普遍事實的簡單現在式子句，主詞 the wind 為第三人稱單數，動詞須用 blows。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0039",
@@ -507,7 +583,9 @@
         "am pleased"
       ],
       "answer": 3,
-      "explanation": "be pleased to V 為正式信函常用句型，意指「很高興通知您…」。"
+      "explanation": "be pleased to V 為正式信函常用句型，意指「很高興通知您…」。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0040",
@@ -520,7 +598,9 @@
         "about"
       ],
       "answer": 0,
-      "explanation": "at your convenience 為固定片語，意指「在您方便的時候」。"
+      "explanation": "at your convenience 為固定片語，意指「在您方便的時候」。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0041",
@@ -533,7 +613,9 @@
         "but"
       ],
       "answer": 2,
-      "explanation": "neither A nor B 為固定句型，意指「既不是A也不是B」。"
+      "explanation": "neither A nor B 為固定句型，意指「既不是A也不是B」。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0042",
@@ -546,7 +628,9 @@
         "The more…better"
       ],
       "answer": 1,
-      "explanation": "「The + 比較級…, the + 比較級…」句型，意指「愈…就愈…」：食物愈好吃，餐廳就愈受歡迎。"
+      "explanation": "「The + 比較級…, the + 比較級…」句型，意指「愈…就愈…」：食物愈好吃，餐廳就愈受歡迎。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0043",
@@ -559,7 +643,9 @@
         "over"
       ],
       "answer": 0,
-      "explanation": "prefer A to B 為固定搭配，意指「比起B更喜歡A」。"
+      "explanation": "prefer A to B 為固定搭配，意指「比起B更喜歡A」。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0044",
@@ -572,7 +658,9 @@
         "What…for"
       ],
       "answer": 1,
-      "explanation": "It is kind of you to V 為固定句型，意指「你真好心做…」，形容人的特質用 of。"
+      "explanation": "It is kind of you to V 為固定句型，意指「你真好心做…」，形容人的特質用 of。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0045",
@@ -585,7 +673,9 @@
         "to taste"
       ],
       "answer": 2,
-      "explanation": "taste 在此作連綴動詞（感官動詞），後面直接接形容詞，意指「嚐起來…」，用主動形式 tasted 而非被動。"
+      "explanation": "taste 在此作連綴動詞（感官動詞），後面直接接形容詞，意指「嚐起來…」，用主動形式 tasted 而非被動。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0046",
@@ -598,7 +688,9 @@
         "climber"
       ],
       "answer": 0,
-      "explanation": "sales clerk 意指「店員、銷售員」，為固定搭配。"
+      "explanation": "sales clerk 意指「店員、銷售員」，為固定搭配。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0047",
@@ -611,7 +703,9 @@
         "chain"
       ],
       "answer": 3,
-      "explanation": "international chain 意指「國際連鎖（企業）」，與句尾「outlets throughout the world（全球據點）」呼應。"
+      "explanation": "international chain 意指「國際連鎖（企業）」，與句尾「outlets throughout the world（全球據點）」呼應。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0048",
@@ -624,7 +718,9 @@
         "just opening"
       ],
       "answer": 1,
-      "explanation": "has just opened 為現在完成式，表示「剛發生不久、對現在仍有影響」的事（新商場剛開幕）。"
+      "explanation": "has just opened 為現在完成式，表示「剛發生不久、對現在仍有影響」的事（新商場剛開幕）。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0049",
@@ -637,7 +733,9 @@
         "reduction"
       ],
       "answer": 2,
-      "explanation": "competition 意指「競爭」，句意為附近新開了一間有很多零售店的商場，但他不擔心（來自同業的）競爭。"
+      "explanation": "competition 意指「競爭」，句意為附近新開了一間有很多零售店的商場，但他不擔心（來自同業的）競爭。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0050",
@@ -650,7 +748,9 @@
         "to be drawing"
       ],
       "answer": 0,
-      "explanation": "seem to V 為固定句型；make a purchase 意指「購買」，與句尾「收銀機滿滿的」相呼應，表示人們似乎正在大量消費。"
+      "explanation": "seem to V 為固定句型；make a purchase 意指「購買」，與句尾「收銀機滿滿的」相呼應，表示人們似乎正在大量消費。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0051",
@@ -663,7 +763,9 @@
         "socializing"
       ],
       "answer": 3,
-      "explanation": "socializing 意指「社交、與人互動」，呼應句意「不想和同事交流、融入群體」。"
+      "explanation": "socializing 意指「社交、與人互動」，呼應句意「不想和同事交流、融入群體」。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0052",
@@ -676,7 +778,9 @@
         "diagnosing"
       ],
       "answer": 2,
-      "explanation": "maintain high-quality service 意指「維持高品質服務」，符合公司強調重點的語境。"
+      "explanation": "maintain high-quality service 意指「維持高品質服務」，符合公司強調重點的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0053",
@@ -689,7 +793,9 @@
         "swayed"
       ],
       "answer": 0,
-      "explanation": "fade 意指「褪色」，句意為夜市買的T恤褪色成淺黃色。"
+      "explanation": "fade 意指「褪色」，句意為夜市買的T恤褪色成淺黃色。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0054",
@@ -702,7 +808,9 @@
         "abstract"
       ],
       "answer": 3,
-      "explanation": "abstract concepts 意指「抽象概念」，如善與惡這類不具體的概念，兒童通常難以理解。"
+      "explanation": "abstract concepts 意指「抽象概念」，如善與惡這類不具體的概念，兒童通常難以理解。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0055",
@@ -715,7 +823,9 @@
         "impulse"
       ],
       "answer": 2,
-      "explanation": "business district 意指「商業區」，固定搭配。"
+      "explanation": "business district 意指「商業區」，固定搭配。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0056",
@@ -728,7 +838,9 @@
         "Regrettably"
       ],
       "answer": 2,
-      "explanation": "Fortunately 意指「幸運地」，句意為雨在演唱會開始前停了，是件好事。"
+      "explanation": "Fortunately 意指「幸運地」，句意為雨在演唱會開始前停了，是件好事。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0057",
@@ -741,7 +853,9 @@
         "foggy"
       ],
       "answer": 1,
-      "explanation": "casual clothes（休閒服）與 formal wear（正式服裝）相對。"
+      "explanation": "casual clothes（休閒服）與 formal wear（正式服裝）相對。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0058",
@@ -754,7 +868,9 @@
         "cursive"
       ],
       "answer": 0,
-      "explanation": "intense heat 意指「酷熱」，與形似字 intensive（密集的）容易混淆，需依句意判斷。"
+      "explanation": "intense heat 意指「酷熱」，與形似字 intensive（密集的）容易混淆，需依句意判斷。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0059",
@@ -767,7 +883,9 @@
         "allocation"
       ],
       "answer": 1,
-      "explanation": "resentment 意指「怨恨」，呼應後句「無法嚥下怒氣」。"
+      "explanation": "resentment 意指「怨恨」，呼應後句「無法嚥下怒氣」。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0060",
@@ -780,7 +898,9 @@
         "boasts"
       ],
       "answer": 3,
-      "explanation": "boast 意指「以擁有…自豪、誇耀」，句意為這間豪華飯店擁有兩座游泳池和一座高爾夫球場。"
+      "explanation": "boast 意指「以擁有…自豪、誇耀」，句意為這間豪華飯店擁有兩座游泳池和一座高爾夫球場。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0061",
@@ -793,7 +913,9 @@
         "As far as"
       ],
       "answer": 2,
-      "explanation": "As long as 意指「只要」，句意為只要你同意讓我自由發揮，我就想試試看。"
+      "explanation": "As long as 意指「只要」，句意為只要你同意讓我自由發揮，我就想試試看。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0062",
@@ -806,7 +928,9 @@
         "hardly as she could be"
       ],
       "answer": 0,
-      "explanation": "as + 原級形容詞/副詞 + as possible 為固定句型，意指「盡可能地…」。"
+      "explanation": "as + 原級形容詞/副詞 + as possible 為固定句型，意指「盡可能地…」。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0063",
@@ -819,7 +943,9 @@
         "Instead of"
       ],
       "answer": 1,
-      "explanation": "Regardless of 意指「不論、不管」，句意為不論天氣如何，運動會都將如期舉行。"
+      "explanation": "Regardless of 意指「不論、不管」，句意為不論天氣如何，運動會都將如期舉行。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0064",
@@ -832,7 +958,9 @@
         "but"
       ],
       "answer": 3,
-      "explanation": "cannot but V 為固定用法，意同 cannot help but V，表示「不得不…」。"
+      "explanation": "cannot but V 為固定用法，意同 cannot help but V，表示「不得不…」。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0065",
@@ -845,7 +973,9 @@
         "those who"
       ],
       "answer": 1,
-      "explanation": "whoever 為複合關係代名詞，在子句中擔任主詞，須與動詞 is（單數）一致；those who 則需搭配複數動詞 are，不符合句意。"
+      "explanation": "whoever 為複合關係代名詞，在子句中擔任主詞，須與動詞 is（單數）一致；those who 則需搭配複數動詞 are，不符合句意。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0066",
@@ -858,7 +988,9 @@
         "as twice more"
       ],
       "answer": 1,
-      "explanation": "twice as much as 為固定倍數比較句型。"
+      "explanation": "twice as much as 為固定倍數比較句型。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0067",
@@ -871,7 +1003,9 @@
         "supposed not to"
       ],
       "answer": 0,
-      "explanation": "ought not to V 為固定用法，意指「不應該…」。"
+      "explanation": "ought not to V 為固定用法，意指「不應該…」。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0068",
@@ -884,7 +1018,9 @@
         "knows"
       ],
       "answer": 2,
-      "explanation": "此為與過去事實相反的假設語氣，if 子句用過去完成式 had known，主要子句用 might have + p.p.。"
+      "explanation": "此為與過去事實相反的假設語氣，if 子句用過去完成式 had known，主要子句用 might have + p.p.。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0069",
@@ -897,7 +1033,9 @@
         "disappointed / cheating"
       ],
       "answer": 3,
-      "explanation": "父母是感到失望的一方，用過去分詞 disappointed；catch + 人 + V-ing 表示「當場抓到某人做某事」，故用 cheating。"
+      "explanation": "父母是感到失望的一方，用過去分詞 disappointed；catch + 人 + V-ing 表示「當場抓到某人做某事」，故用 cheating。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0070",
@@ -910,7 +1048,9 @@
         "acquainted / equipping"
       ],
       "answer": 1,
-      "explanation": "be acquainted with 意指「熟悉」；be equipped with 意指「配備」，兩者皆為被動語態，故都用過去分詞。"
+      "explanation": "be acquainted with 意指「熟悉」；be equipped with 意指「配備」，兩者皆為被動語態，故都用過去分詞。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0071",
@@ -923,7 +1063,9 @@
         "thrones"
       ],
       "answer": 2,
-      "explanation": "hurdles 意指「障礙、困難」，句意為「我們遇到一些困難，但進展順利」。"
+      "explanation": "hurdles 意指「障礙、困難」，句意為「我們遇到一些困難，但進展順利」。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0072",
@@ -936,7 +1078,9 @@
         "mildly"
       ],
       "answer": 2,
-      "explanation": "severely 意指「嚴厲地」，句意為酒駕者將被嚴厲懲處。"
+      "explanation": "severely 意指「嚴厲地」，句意為酒駕者將被嚴厲懲處。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0073",
@@ -949,7 +1093,9 @@
         "dismissed"
       ],
       "answer": 0,
-      "explanation": "launch 意指「推出（活動、產品）」，句意為咖啡店推出聖誕促銷活動。"
+      "explanation": "launch 意指「推出（活動、產品）」，句意為咖啡店推出聖誕促銷活動。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0074",
@@ -962,7 +1108,9 @@
         "furniture"
       ],
       "answer": 1,
-      "explanation": "monument 意指「紀念碑、紀念物」，符合為陣亡士兵建造刻名紀念碑的語境。"
+      "explanation": "monument 意指「紀念碑、紀念物」，符合為陣亡士兵建造刻名紀念碑的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0075",
@@ -975,7 +1123,9 @@
         "advisable"
       ],
       "answer": 3,
-      "explanation": "It's advisable that... 為固定句型，意指「...是明智可取的」，符合建議充足睡眠、均衡飲食有益健康的語境。"
+      "explanation": "It's advisable that... 為固定句型，意指「...是明智可取的」，符合建議充足睡眠、均衡飲食有益健康的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0076",
@@ -988,7 +1138,9 @@
         "assassinated"
       ],
       "answer": 0,
-      "explanation": "incensed 意指「被激怒的」，句意為馬克因妻子不信任他而感到憤怒。"
+      "explanation": "incensed 意指「被激怒的」，句意為馬克因妻子不信任他而感到憤怒。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0077",
@@ -1001,7 +1153,9 @@
         "sensations"
       ],
       "answer": 2,
-      "explanation": "carbon dioxide emissions 為固定搭配，意指「二氧化碳排放量」。"
+      "explanation": "carbon dioxide emissions 為固定搭配，意指「二氧化碳排放量」。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0078",
@@ -1014,7 +1168,9 @@
         "elastic"
       ],
       "answer": 1,
-      "explanation": "flammable 意指「易燃的」，符合不應靠近明火使用的語境。"
+      "explanation": "flammable 意指「易燃的」，符合不應靠近明火使用的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0079",
@@ -1027,7 +1183,9 @@
         "conveyed"
       ],
       "answer": 2,
-      "explanation": "be dismissed from one's job 意指「被解僱」，符合安娜因處理客訴失當、對客戶大吼而丟掉工作的語境。"
+      "explanation": "be dismissed from one's job 意指「被解僱」，符合安娜因處理客訴失當、對客戶大吼而丟掉工作的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0080",
@@ -1040,7 +1198,9 @@
         "concrete"
       ],
       "answer": 3,
-      "explanation": "concrete 意指「具體的」，與後面的 clear（清楚的）相呼應，符合報告令人印象深刻、無可挑剔的正面評價。"
+      "explanation": "concrete 意指「具體的」，與後面的 clear（清楚的）相呼應，符合報告令人印象深刻、無可挑剔的正面評價。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0081",
@@ -1053,7 +1213,9 @@
         "criticize"
       ],
       "answer": 0,
-      "explanation": "sacrifice 意指「犧牲」，句意為瑪麗決定為了在家照顧孩子而犧牲自己的事業。"
+      "explanation": "sacrifice 意指「犧牲」，句意為瑪麗決定為了在家照顧孩子而犧牲自己的事業。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0082",
@@ -1066,7 +1228,9 @@
         "democratic"
       ],
       "answer": 0,
-      "explanation": "persuasive 意指「有說服力的」，符合該政治人物成功說服大眾投票給他的語境。"
+      "explanation": "persuasive 意指「有說服力的」，符合該政治人物成功說服大眾投票給他的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0083",
@@ -1079,7 +1243,9 @@
         "internal"
       ],
       "answer": 0,
-      "explanation": "go viral 為固定用法，意指（影片、訊息等）在網路上爆紅、病毒式地快速傳播。"
+      "explanation": "go viral 為固定用法，意指（影片、訊息等）在網路上爆紅、病毒式地快速傳播。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0084",
@@ -1092,7 +1258,9 @@
         "consume"
       ],
       "answer": 0,
-      "explanation": "track 意指「追蹤、記錄」，句意為麗塔戴著手環追蹤心率以監測健康狀況。"
+      "explanation": "track 意指「追蹤、記錄」，句意為麗塔戴著手環追蹤心率以監測健康狀況。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0085",
@@ -1105,7 +1273,9 @@
         "awkwardly"
       ],
       "answer": 1,
-      "explanation": "immediately 意指「立刻」，符合林先生看起來很擔心、希望對方盡快回電的語境。"
+      "explanation": "immediately 意指「立刻」，符合林先生看起來很擔心、希望對方盡快回電的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0086",
@@ -1118,7 +1288,9 @@
         "chat"
       ],
       "answer": 0,
-      "explanation": "pose a threat to 為固定搭配，意指「對...構成威脅」，符合全球暖化威脅許多生物生存的語境。"
+      "explanation": "pose a threat to 為固定搭配，意指「對...構成威脅」，符合全球暖化威脅許多生物生存的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0087",
@@ -1131,7 +1303,9 @@
         "familiar"
       ],
       "answer": 3,
-      "explanation": "be familiar with 為固定搭配，意指「對...熟悉」，句意為遊客因對城市街道不熟悉而迷路。"
+      "explanation": "be familiar with 為固定搭配，意指「對...熟悉」，句意為遊客因對城市街道不熟悉而迷路。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0088",
@@ -1144,7 +1318,9 @@
         "sustainability"
       ],
       "answer": 2,
-      "explanation": "regulation 意指「規定」，against the regulation 意指「違反規定」，符合不得將辦公室印表機挪作私用的語境。"
+      "explanation": "regulation 意指「規定」，against the regulation 意指「違反規定」，符合不得將辦公室印表機挪作私用的語境。",
+      "kind": "vocab",
+      "type": "original"
     },
     {
       "id": "english-0089",
@@ -1157,7 +1333,9 @@
         "breaks down"
       ],
       "answer": 3,
-      "explanation": "break down 意指（機器）「故障」，符合機器故障可致電技術人員維修的語境。"
+      "explanation": "break down 意指（機器）「故障」，符合機器故障可致電技術人員維修的語境。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0090",
@@ -1170,7 +1348,9 @@
         "prone to"
       ],
       "answer": 0,
-      "explanation": "be bound for 為固定用法，意指（交通工具）「開往…」，符合這班列車開往台北、往台南需到第二月台的語境。"
+      "explanation": "be bound for 為固定用法，意指（交通工具）「開往…」，符合這班列車開往台北、往台南需到第二月台的語境。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0091",
@@ -1183,7 +1363,9 @@
         "It's interesting."
       ],
       "answer": 2,
-      "explanation": "「It depends.」意指「看情況」，呼應後一句「我其實很有彈性」，符合格蕾絲對周末安排沒有固定計畫的語境。"
+      "explanation": "「It depends.」意指「看情況」，呼應後一句「我其實很有彈性」，符合格蕾絲對周末安排沒有固定計畫的語境。",
+      "kind": "grammar",
+      "type": "original"
     },
     {
       "id": "english-0092",
@@ -1196,7 +1378,189 @@
         "Yes, it is a good timing."
       ],
       "answer": 0,
-      "explanation": "Kevin的回應讓Sharon重複了一次問題，顯示Kevin原本沒聽清楚對方的話，故選「I'm sorry. I didn't catch it.」（抱歉，我沒聽清楚）。"
+      "explanation": "Kevin的回應讓Sharon重複了一次問題，顯示Kevin原本沒聽清楚對方的話，故選「I'm sorry. I didn't catch it.」（抱歉，我沒聽清楚）。",
+      "kind": "grammar",
+      "type": "original"
+    },
+    {
+      "id": "english-0093",
+      "year": null,
+      "question": "Not until midnight ______ the project.",
+      "options": [
+        "did he finish",
+        "he finished",
+        "he did finish",
+        "finished he"
+      ],
+      "answer": 0,
+      "explanation": "Not until... 置於句首時，主要子句要倒裝：助動詞 + 主詞 + 原形動詞，故用 did he finish。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0094",
+      "year": null,
+      "question": "The report, ______ was written by the intern, was full of errors.",
+      "options": [
+        "who",
+        "whose",
+        "which",
+        "what"
+      ],
+      "answer": 2,
+      "explanation": "先行詞 the report 為事物，且在非限定子句中作主詞，用 which；who 指人，what 不能引導形容詞子句。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0095",
+      "year": null,
+      "question": "If I ______ in your position, I would accept the offer without hesitation.",
+      "options": [
+        "am",
+        "were",
+        "have been",
+        "was being"
+      ],
+      "answer": 1,
+      "explanation": "與現在事實相反的假設語氣，if 子句用過去式，be 動詞一律用 were。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0096",
+      "year": null,
+      "question": "The doctor suggested that Tom ______ more vegetables and less meat.",
+      "options": [
+        "eats",
+        "ate",
+        "would eat",
+        "eat"
+      ],
+      "answer": 3,
+      "explanation": "suggest 等表示建議、要求的動詞後，that 子句用「(should) + 原形動詞」，should 可省略，故用 eat。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0097",
+      "year": null,
+      "question": "______ the heavy rain, the baseball game went on as scheduled.",
+      "options": [
+        "Despite",
+        "Although",
+        "Because",
+        "However"
+      ],
+      "answer": 0,
+      "explanation": "後面接名詞片語 the heavy rain，需用介系詞 Despite（儘管）；Although 與 Because 後接子句，However 為副詞。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0098",
+      "year": null,
+      "question": "The more carefully you check your work, ______ mistakes you will make.",
+      "options": [
+        "fewer",
+        "less",
+        "the less",
+        "the fewer"
+      ],
+      "answer": 3,
+      "explanation": "「The + 比較級…, the + 比較級…」句型；mistakes 為可數名詞，應用 the fewer。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0099",
+      "year": null,
+      "question": "I clearly remember ______ the door before leaving, so someone else must have opened it.",
+      "options": [
+        "to lock",
+        "locking",
+        "lock",
+        "locked"
+      ],
+      "answer": 1,
+      "explanation": "remember + V-ing 表示「記得做過某事」；remember to V 則是「記得要去做」，依句意應用 locking。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0100",
+      "year": null,
+      "question": "By the time we arrived at the station, the train ______.",
+      "options": [
+        "has left",
+        "leaves",
+        "had left",
+        "was leaving"
+      ],
+      "answer": 2,
+      "explanation": "By the time + 過去式子句，主要子句用過去完成式 had left，表示火車在「抵達之前」已經離開。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0101",
+      "year": null,
+      "question": "The number of students who study abroad ______ increasing every year.",
+      "options": [
+        "have been",
+        "are",
+        "were",
+        "has been"
+      ],
+      "answer": 3,
+      "explanation": "the number of + 複數名詞作主詞時視為單數（a number of 才是複數），且 every year 表持續狀態，用現在完成進行式 has been increasing。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0102",
+      "year": null,
+      "question": "The singer is said ______ in Paris for ten years before she became famous.",
+      "options": [
+        "to live",
+        "to have lived",
+        "living",
+        "to be lived"
+      ],
+      "answer": 1,
+      "explanation": "live 的時間點早於 is said，需用完成式不定詞 to have lived；live 為不及物動詞，不能用被動。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0103",
+      "year": null,
+      "question": "She had her bike ______ outside the supermarket yesterday.",
+      "options": [
+        "steal",
+        "stealing",
+        "to steal",
+        "stolen"
+      ],
+      "answer": 3,
+      "explanation": "have + 受詞 + p.p. 表示「（受詞）被…」，自行車與 steal 為被動關係，故用 stolen。",
+      "kind": "grammar",
+      "type": "moc"
+    },
+    {
+      "id": "english-0104",
+      "year": null,
+      "question": "After living in Japan for years, he is used to ______ up early and eating a light breakfast.",
+      "options": [
+        "get",
+        "getting",
+        "got",
+        "be getting"
+      ],
+      "answer": 1,
+      "explanation": "be used to + V-ing 意指「習慣於…」，這裡的 to 是介系詞，後面接動名詞 getting。",
+      "kind": "grammar",
+      "type": "moc"
     }
   ]
 }

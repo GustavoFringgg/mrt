@@ -66,6 +66,12 @@ function escapeHtml(str) {
   }[c]));
 }
 
+// 模擬考某一段的題庫：part.kind 有值時，只取該 kind 的題目（例如英文單字 / 文法）
+function examPartPool(part) {
+  const pool = App.state.questionsByCategory[part.category];
+  return part.kind ? pool.filter(q => q.kind === part.kind) : pool;
+}
+
 function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -129,6 +135,7 @@ document.getElementById('app').addEventListener('click', e => {
 const Views = {
   home() {
     this.refreshHomeStats();
+    ExamRecords.render(document.querySelector('.exam-records'));
   },
 
   refreshHomeStats() {
@@ -218,12 +225,11 @@ const Views = {
     const update = () => {
       const examMode = App.state.config.examModes.find(m => m.key === modeSel.value);
       const parts = examMode.parts.map(p => {
-        const cat = App.getCategory(p.category);
-        const available = App.state.questionsByCategory[p.category].length;
-        return `${cat.name} ${Math.min(p.count, available)} 題`;
+        const name = p.label || App.getCategory(p.category).name;
+        return `${name} ${Math.min(p.count, examPartPool(p).length)} 題`;
       }).join('，');
       const total = examMode.parts.reduce(
-        (s, p) => s + Math.min(p.count, App.state.questionsByCategory[p.category].length), 0
+        (s, p) => s + Math.min(p.count, examPartPool(p).length), 0
       );
       info.textContent = `${parts}，共 ${total} 題，時間 ${examMode.minutes} 分鐘。`;
     };
@@ -298,12 +304,12 @@ const Actions = {
     let sections = examMode.parts.length > 1 ? [] : null;
     let offset = 0;
     examMode.parts.forEach(part => {
-      const available = App.state.questionsByCategory[part.category].length;
-      const count = Math.min(part.count, available);
-      const slice = shuffle(App.state.questionsByCategory[part.category]).slice(0, count);
+      const pool = examPartPool(part);
+      const count = Math.min(part.count, pool.length);
+      const slice = shuffle(pool).slice(0, count);
       questions = questions.concat(slice);
       if (sections) {
-        sections.push({ start: offset, end: offset + slice.length - 1, label: App.getCategory(part.category).name });
+        sections.push({ start: offset, end: offset + slice.length - 1, label: part.label || App.getCategory(part.category).name });
       }
       offset += slice.length;
     });
@@ -367,6 +373,8 @@ const QuizEngine = {
       selected: new Array(questions.length).fill(null),
       answered: new Array(questions.length).fill(false),
       timeLeft: timeLeft || null,
+      timeLimit: timeLeft || null,   // 考試總時間（秒），用來限制「花費時間」不超過上限
+      startedAt: Date.now(),
       sections: sections || null,
     };
   },
@@ -576,8 +584,14 @@ const QuizEngine = {
         id: result.id,
         category: quiz.categoryKey,
         score: Math.round((correct / quiz.questions.length) * 100),
+        points: correct * POINTS_PER_QUESTION,
+        breakdown,
         total: result.total,
         correct,
+        durationSec: Math.min(
+          Math.round((result.finishedAt - quiz.startedAt) / 1000),
+          quiz.timeLimit || Infinity
+        ),
         finishedAt: result.finishedAt,
       });
     }
@@ -588,14 +602,19 @@ const QuizEngine = {
 
 // ===================== Result View =====================
 
+const POINTS_PER_QUESTION = 2;
+
 const ResultView = {
   render(result) {
     const root = document.querySelector('.view-result');
     root.querySelector('.view-title').textContent =
       result.id.startsWith('exam') ? '模擬考結果' : '練習結果';
 
+    const isExam = result.id.startsWith('exam');
     const pct = Math.round((result.correct / result.total) * 100);
-    root.querySelector('.result-score').textContent = `${result.correct} / ${result.total}（${pct}%）`;
+    // 模擬考：一題 2 分，直接顯示實際分數；練習模式維持百分比
+    const scoreText = isExam ? `${result.correct * POINTS_PER_QUESTION} 分` : `${pct}%`;
+    root.querySelector('.result-score').textContent = `${result.correct} / ${result.total}（${scoreText}）`;
 
     const breakdownEl = root.querySelector('.result-breakdown');
     breakdownEl.innerHTML = '';
@@ -650,6 +669,8 @@ const WrongBook = {
     const ids = Storage.getWrongIds(key);
     const listEl = document.querySelector('.wrongbook-list');
     listEl.innerHTML = '';
+    // 複習按鈕是插在 filterBar 外面（兄弟節點），每次重畫先移除舊的，避免重複堆疊
+    document.querySelectorAll('.btn-review').forEach(el => el.remove());
 
     if (ids.length === 0) {
       listEl.innerHTML = '<div class="empty-hint">目前沒有錯題，繼續保持！</div>';
@@ -672,14 +693,12 @@ const WrongBook = {
     });
 
     const filterBar = document.querySelector('.wrongbook-filter');
-    if (!filterBar.querySelector('.btn-review')) {
-      const btn = document.createElement('button');
-      btn.className = 'btn-primary btn-review';
-      btn.dataset.action = 'reviewWrong';
-      btn.textContent = '開始複習這些錯題';
-      btn.style.marginLeft = 'auto';
-      filterBar.after(btn);
-    }
+    const btn = document.createElement('button');
+    btn.className = 'btn-primary btn-review';
+    btn.dataset.action = 'reviewWrong';
+    btn.textContent = '開始複習這些錯題';
+    btn.style.marginLeft = 'auto';
+    filterBar.after(btn);
   },
 
   startReview() {
@@ -689,6 +708,52 @@ const WrongBook = {
     const questions = shuffle(ids.map(id => App.state.questionsById[id]));
     QuizEngine.start({ mode: 'practice', categoryKey: key || 'mixed', questions });
     Router.go('quiz');
+  },
+};
+
+// ===================== Exam Records (首頁：排行榜) =====================
+
+const ExamRecords = {
+  render(container) {
+    container.innerHTML = '';
+    const history = Storage.getExamHistory();
+    const pointsOf = h => (h.points != null ? h.points : h.correct * POINTS_PER_QUESTION);
+
+    // 排行榜：只比較綜合模擬考（題數、配分一致才有可比性）
+    // 分數高到低；同分則用時短的在前；再同則新的在前
+    const ranked = history
+      .filter(h => h.category === 'full')
+      .sort((a, b) =>
+        pointsOf(b) - pointsOf(a) ||
+        (a.durationSec ?? Infinity) - (b.durationSec ?? Infinity) ||
+        b.finishedAt - a.finishedAt)
+      .slice(0, 10);
+    if (!ranked.length) return;
+
+    const items = ranked.map((h, i) => {
+      const time = h.durationSec != null ? `⏱ ${formatTime(h.durationSec)}` : '';
+      const subjects = App.state.config.categories
+        .filter(cat => h.breakdown && h.breakdown[cat.key])
+        .map(cat => {
+          const v = h.breakdown[cat.key];
+          const pct = v.total ? Math.round((v.correct / v.total) * 100) : 0;
+          return `<span class="rank-chip"><b>${escapeHtml(cat.name)}</b> ${v.correct}/${v.total}（${pct}%）</span>`;
+        }).join('');
+      return `
+        <div class="rank-item">
+          <div class="rank-head">
+            <span class="rank-no">#${i + 1}</span>
+            <span class="rank-score">${pointsOf(h)} 分</span>
+            <span class="rank-time">${time}</span>
+          </div>
+          ${subjects ? `<div class="rank-subjects">${subjects}</div>` : ''}
+        </div>`;
+    }).join('');
+
+    const card = document.createElement('div');
+    card.className = 'stat-card';
+    card.innerHTML = `<h3>🏆 模擬考排行榜 Top 10</h3>${items}`;
+    container.appendChild(card);
   },
 };
 
@@ -712,19 +777,6 @@ const StatsView = {
       `;
       container.appendChild(card);
     });
-
-    const history = Storage.getExamHistory();
-    if (history.length) {
-      const card = document.createElement('div');
-      card.className = 'stat-card';
-      const rows = history.slice(0, 10).map(h => {
-        const cat = h.category === 'mixed' ? { name: '混合' } : (App.getCategory(h.category) || { name: h.category });
-        const date = new Date(h.finishedAt).toLocaleString('zh-TW', { hour12: false });
-        return `<div class="stat-row"><span>${escapeHtml(cat.name)} ${h.correct}/${h.total}（${h.score}%）</span><span>${date}</span></div>`;
-      }).join('');
-      card.innerHTML = `<h3>近期模擬考紀錄</h3>${rows}`;
-      container.appendChild(card);
-    }
   },
 };
 
