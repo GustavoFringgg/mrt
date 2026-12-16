@@ -42,11 +42,10 @@
       "label": "綜合模擬考",
       "minutes": 50,
       "parts": [
-        { "category": "chinese", "count": 10 },
-        { "category": "english", "count": 5, "kind": "vocab", "label": "英文（單字）" },
-        { "category": "english", "count": 5, "kind": "grammar", "label": "英文（文法）" },
-        { "category": "logic", "count": 15 },
-        { "category": "transport", "count": 15 }
+        { "categories": ["chinese", "recite", "word"], "count": 15, "label": "國文" },
+        { "category": "english", "count": 8, "kind": "vocab", "label": "英文（單字）" },
+        { "category": "english", "count": 7, "kind": "grammar", "label": "英文（文法）" },
+        { "category": "transport", "count": 20 }
       ]
     }
   ]

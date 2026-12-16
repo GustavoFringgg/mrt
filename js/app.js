@@ -68,9 +68,11 @@ function escapeHtml(str) {
   }[c]));
 }
 
-// 模擬考某一段的題庫：part.kind 有值時，只取該 kind 的題目（例如英文單字 / 文法）
+// 模擬考某一段的題庫：part.categories 有值時合併多個題庫（例如國文 + 背誦 + 字義）；
+// part.kind 有值時，只取該 kind 的題目（例如英文單字 / 文法）
 function examPartPool(part) {
-  const pool = App.state.questionsByCategory[part.category];
+  const keys = part.categories || [part.category];
+  const pool = keys.flatMap(key => App.state.questionsByCategory[key]);
   return part.kind ? pool.filter(q => q.kind === part.kind) : pool;
 }
 
