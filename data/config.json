@@ -29,6 +29,11 @@
       "key": "recite",
       "name": "國文背誦",
       "file": "data/recite.json"
+    },
+    {
+      "key": "word",
+      "name": "國文字義",
+      "file": "data/word.json"
     }
   ],
   "examModes": [

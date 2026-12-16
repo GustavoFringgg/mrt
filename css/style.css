@@ -408,6 +408,6 @@ button { font-family: inherit; }
 }
 
 @media (min-width: 720px) {
-  .category-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .category-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .category-card { padding: 24px 10px; }
 }
